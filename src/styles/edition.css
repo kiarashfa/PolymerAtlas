@@ -1095,7 +1095,8 @@ code {
   font-size: 0.88rem;
   font-style: italic;
   margin-top: 0.18em;
-  max-width: 62ch;
+  max-width: none;
+  text-wrap: pretty;
 }
 a.cite {
   text-decoration: none;
@@ -1258,7 +1259,8 @@ a.figure-link:hover {
 
 .section-prose {
   font-size: 0.98rem;
-  max-width: 70ch;
+  max-width: none;
+  text-wrap: pretty;
 }
 .ext-link {
   margin-right: 0.8em;
