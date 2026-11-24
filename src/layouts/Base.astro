@@ -1,5 +1,5 @@
 ---
-// Site-wide chrome for the Atlas of Polymers ("Edition" design).
+// Site-wide chrome for PolymerAtlas ("Edition" design).
 // Owns: head metadata (incl. link-preview cards, icons, the web manifest and
 // analytics), theme + presentation-style pre-paint stamps, header (title on
 // the left; nav, then a hairline, then search + EditionMenu icons on the
@@ -115,7 +115,7 @@ const socialImage = new URL(href('/og-image.png'), Astro.site);
     <header class="site-head">
       <a class="site-title" href={href('/')}>
         <AtlasMark class="site-mark" size={30} />
-        Atlas of Polymers
+        PolymerAtlas
       </a>
       <nav class="site-nav" aria-label="Site">
         <a href={href('/catalogue/')} aria-current={current === 'catalogue' ? 'page' : undefined}>

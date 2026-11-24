@@ -3,7 +3,7 @@
 // from here, so a change is always a one-line edit.
 import tokensCss from '../styles/tokens.css?raw';
 
-export const SITE_NAME = 'Atlas of Polymers';
+export const SITE_NAME = 'PolymerAtlas';
 export const SITE_SHORT_NAME = 'Atlas';
 export const SITE_TAGLINE =
   'a history-narrated encyclopedia of the polymers that made the modern world';

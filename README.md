@@ -1,6 +1,6 @@
-# Atlas of Polymers
+# PolymerAtlas
 
-**Atlas of Polymers** is a free, non-profit encyclopedia of the polymers that made the modern world, with no ads, no accounts, and nothing to subscribe to.
+**PolymerAtlas** is a free, non-profit encyclopedia of the polymers that made the modern world, with no ads, no accounts, and nothing to subscribe to.
 
 Every entry opens in a particular year, usually the year the material was first made, and tells that year's history alongside the polymer's own: Bakelite arrives in the autumn of a Wall Street panic, nylon at a World's Fair that promised "the world of tomorrow" a few months before the war. The history is there so the chemistry has somewhere to live in the memory. The encyclopedia proper follows it: identity and structure, classification, synthesis, physical, thermal and mechanical properties, chemical resistance, processing, applications, environmental fate and safety, each value carrying the source it was read in.
 
