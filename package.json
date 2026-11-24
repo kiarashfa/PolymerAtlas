@@ -9,6 +9,7 @@
     "postbuild": "pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
+    "brand": "node scripts/brand/brand.ts",
     "vendor:3dmol": "node -e \"require('fs').copyFileSync('node_modules/3dmol/build/3Dmol-min.js','public/vendor/3Dmol.min.js')\"",
     "vendor:rdkit": "node -e \"const fs=require('fs');fs.mkdirSync('public/vendor/rdkit',{recursive:true});for(const f of ['RDKit_minimal.js','RDKit_minimal.wasm'])fs.copyFileSync('node_modules/@rdkit/rdkit/dist/'+f,'public/vendor/rdkit/'+f);fs.copyFileSync('node_modules/@rdkit/rdkit/LICENSE','public/vendor/rdkit/RDKit.LICENSE.txt')\""
   },
@@ -31,6 +32,7 @@
     "@types/react-dom": "^19.2.3",
     "3dmol": "^2.5.5",
     "pagefind": "^1.5.2",
+    "playwright-core": "^1.64.1",
     "typescript": "^6.0.3"
   },
   "overrides": {
