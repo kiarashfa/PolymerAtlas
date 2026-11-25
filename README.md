@@ -1,23 +1,31 @@
-# PolymerAtlas
+<p>
+  <a href="https://kiarashfa.github.io/PolymerAtlas/">
+    <img src="public/og-image.jpg" alt="PolymerAtlas: The story behind every polymer." width="100%">
+  </a>
+</p>
 
-**PolymerAtlas** is a free, non-profit encyclopedia of the polymers that made the modern world, with no ads, no accounts, and nothing to subscribe to.
+<div align="center">
 
-Every entry opens in a particular year, usually the year the material was first made, and tells that year's history alongside the polymer's own: Bakelite arrives in the autumn of a Wall Street panic, nylon at a World's Fair that promised "the world of tomorrow" a few months before the war. The history is there so the chemistry has somewhere to live in the memory. The encyclopedia proper follows it: identity and structure, classification, synthesis, physical, thermal and mechanical properties, chemical resistance, processing, applications, environmental fate and safety, each value carrying the source it was read in.
+[![Live site](https://img.shields.io/badge/Live_site-kiarashfa.github.io%2FPolymerAtlas-c8a858?style=for-the-badge)](https://kiarashfa.github.io/PolymerAtlas/) [![Donate with PayPal](https://img.shields.io/badge/Donate_on_PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=S3BD5XFBMMWSJ) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/kiarashfa)
 
-Nothing is filled in to look complete. A value is either sourced or it says plainly that nobody has found one yet, an estimate is marked as an estimate, and a property that does not exist for a material says that too. The rule is kept by the build rather than by good intentions: a citation that points at nothing, a tag outside its vocabulary, or a story without its data stops the site from being published.
+![Website status](https://img.shields.io/website?url=https%3A%2F%2Fkiarashfa.github.io%2FPolymerAtlas%2F&label=website&style=flat) ![Deployment](https://img.shields.io/github/deployments/kiarashfa/PolymerAtlas/github-pages?style=flat) ![Last commit](https://img.shields.io/github/last-commit/kiarashfa/PolymerAtlas?style=flat) ![Commit activity](https://img.shields.io/github/commit-activity/y/kiarashfa/PolymerAtlas?style=flat) ![Created](https://img.shields.io/github/created-at/kiarashfa/PolymerAtlas?style=flat) ![Stars](https://img.shields.io/github/stars/kiarashfa/PolymerAtlas?style=flat)
 
-Browse it as a sortable catalogue, along a timeline of seven eras, or across a chart of two centuries where every chemical family runs as its own strand. Family pages gather a lineage in one place, concept pages carry the equations, and the pioneers of the field have pages of their own. Every chemical structure is drawn in one house style, flat on the page and turning in three dimensions, and search knows the trade names, so "Teflon", "Kevlar" and "Perspex" all lead to the right entry.
+</div>
 
-Three tools sit to one side of the encyclopedia: a molecule lookup that draws and measures any small molecule, a property predictor with four models that work from structure alone, and a comparison that sets up to three polymers side by side, on a radar, on the scale of the whole Atlas, or on a map of any two properties.
+**PolymerAtlas** is a non-profit encyclopedia of the polymers that made the modern world. Every entry opens in a particular year, usually the year the material was first made, and tells that year's history alongside the polymer's own.
 
-The reading is yours to set: three presentation styles (Gilt, Vellum and Atelier), light or dark, SI or imperial, all remembered in your own browser.
+Nothing is filled in to look complete: a value is either sourced or says plainly that nobody has found one yet. Browse it as a catalogue, along a timeline of seven eras, or across a chart of two centuries, and use its tools to look up a molecule, predict a property or compare up to three polymers side by side.
+
+Under the hood, it is built with Astro and React. Entries are written as sourced content, and the build stops on a citation that points at nothing, a tag outside its vocabulary or a story without its data. Structures are drawn and measured in your browser with RDKit, equations are typeset with KaTeX, and molecules turn in 3D with 3Dmol.js.
+
+## License and credits
+
+The code is released under the [KFA Source-Available License 1.0](LICENSE). It is **source-available, not open source**: you can read it, fork it and run it privately, but deploying it, modifying it and commercial use need written permission.
+
+Third-party software, data and media are credited in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ---
 
-**Live site:** <https://kiarashfa.github.io/PolymerAtlas/>
-
 © 2026 Kiarash Farajzadehahary.
-
-⚖ Licensed under the [KFA Source-Available License 1.0](LICENSE). The historical photographs come from Wikimedia Commons and keep their own licences, credited on every page; the bundled [3Dmol.js](https://3dmol.csb.pitt.edu/) and [RDKit](https://www.rdkit.org/) keep theirs, alongside them in `public/vendor/`.
 
 Made with ❤️ for everyone who has wondered what their world is made of.
