@@ -169,14 +169,26 @@ Requests for permissions beyond this License — including commercial use,
 hosting, or distribution of Derivative Works — may be directed to Licensor
 at kiarashfa@gmail.com.
 
-Appendix — Project-Specific Notice
+Appendix: Project-Specific Terms
 
-This repository incorporates certain third-party material that is
-correctly and completely attributed under its own license within this
-repository. The 3Dmol.js and RDKit visualization libraries are attributed
-alongside their bundled files in public/vendor/3Dmol.LICENSE.txt and
-public/vendor/rdkit/RDKit.LICENSE.txt. Historical photographs used in the
-polymer narratives are attributed, image by image, in the "Illustrations"
-section at the foot of each page that uses one. That material is governed
-solely by its original license; it is not covered by this License and this
-License does not apply to it.
+This Appendix forms part of this License as applied to PolymerAtlas. It
+supplements and clarifies the numbered Sections above. It does not remove
+any restriction in them, except where it says so expressly. The text of the
+numbered Sections is Version 1.0 of this License, unchanged.
+
+A1. Third-Party Material
+
+Third-Party Material used by this project is identified in the file
+THIRD_PARTY.md at the root of this repository. Section 6 applies to
+everything listed in that file: it is governed solely by its original
+license, it is not covered by this License, and this License does not apply
+to it.
+
+A2. Structure Drawings
+
+The two- and three-dimensional chemical structure drawings made for this
+project, which the content data credits to PolymerAtlas, are licensed under
+the Creative Commons Attribution-ShareAlike 4.0 International license (CC
+BY-SA 4.0). They are excluded from this License, and Sections 3 and 4 do
+not apply to them. Everything else in the Software remains under this
+License.
