@@ -15,22 +15,20 @@ const { items } = Astro.props;
 ---
 
 <ul class="home-list">
-  {
-    items.map((item) => (
-      <li>
-        <a href={item.href}>
-          <span class="home-list-key" aria-hidden="true">
-            {item.key}
-          </span>
-          <span class="home-list-name">
-            {item.name}
-            <span class="home-list-note">{item.note}</span>
-          </span>
-          <span class="home-list-arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
-      </li>
-    ))
-  }
+  {items.map((item) => (
+    <li>
+      <a href={item.href}>
+        <span class="home-list-key" aria-hidden="true">
+          {item.key}
+        </span>
+        <span class="home-list-name">
+          {item.name}
+          <span class="home-list-note">{item.note}</span>
+        </span>
+        <span class="home-list-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </li>
+  ))}
 </ul>

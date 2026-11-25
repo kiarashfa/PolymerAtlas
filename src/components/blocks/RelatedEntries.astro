@@ -24,23 +24,21 @@ const compare = href(`/tools/compare/?p=${encodeURIComponent(id)}`);
       <span aria-hidden="true">⇌</span> Compare with…
     </a>
   </div>
-  {
-    related.length > 0 && (
-      <div class="related-cards">
-        {related.map((r) => (
-          <a class={`related-card era-c-${r.era.index}`} href={r.path}>
-            <span class="related-year">{r.year}</span>
-            <span class="related-title">{r.title}</span>
-            {r.chemical_family.length > 0 && (
-              <span class="related-families">
-                {r.chemical_family.slice(0, 2).map((f) => (
-                  <span class="chip chip--family">{f}</span>
-                ))}
-              </span>
-            )}
-          </a>
-        ))}
-      </div>
-    )
-  }
+  {related.length > 0 && (
+    <div class="related-cards">
+      {related.map((r) => (
+        <a class={`related-card era-c-${r.era.index}`} href={r.path}>
+          <span class="related-year">{r.year}</span>
+          <span class="related-title">{r.title}</span>
+          {r.chemical_family.length > 0 && (
+            <span class="related-families">
+              {r.chemical_family.slice(0, 2).map((f) => (
+                <span class="chip chip--family">{f}</span>
+              ))}
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  )}
 </aside>

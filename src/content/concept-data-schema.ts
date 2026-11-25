@@ -18,7 +18,7 @@ const keyEquationSchema = z.object({
         symbol: z.string(),
         meaning: z.string(),
         unit: z.string().optional(),
-      })
+      }),
     )
     .default([]),
   source: z.string().optional(), // citation key into references.bib

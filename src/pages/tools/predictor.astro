@@ -55,9 +55,12 @@ for (const entry of polymers) {
 
 // Example chips. Monomer examples are checked against the Atlas's own
 // monomer[] lists; repeat units come straight from smiles_depiction.
-const monomerExamples = ['Styrene', 'Methyl methacrylate', 'Vinyl chloride', 'Acrylonitrile'].filter(
-  (name) => monomerNames.has(name.toLowerCase())
-);
+const monomerExamples = [
+  'Styrene',
+  'Methyl methacrylate',
+  'Vinyl chloride',
+  'Acrylonitrile',
+].filter((name) => monomerNames.has(name.toLowerCase()));
 
 const repeatUnitExamples = [
   'polystyrene',
@@ -93,20 +96,18 @@ const blurbs: Record<string, string> = {
   <div class="tool-body">
     <form class="tool-card tool-form" data-predict-form>
       <div class="model-tabs" role="tablist" aria-label="Model" data-model-tabs>
-        {
-          models.map((m, i) => (
-            <button
-              class={`model-tab${i === 0 ? ' is-active' : ''}`}
-              type="button"
-              role="tab"
-              aria-selected={i === 0 ? 'true' : 'false'}
-              data-model={m.id}
-            >
-              <span class="model-tab-symbol" set:html={m.symbol} />
-              <span class="model-tab-name">{m.tab}</span>
-            </button>
-          ))
-        }
+        {models.map((m, i) => (
+          <button
+            class={`model-tab${i === 0 ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-model={m.id}
+          >
+            <span class="model-tab-symbol" set:html={m.symbol} />
+            <span class="model-tab-name">{m.tab}</span>
+          </button>
+        ))}
       </div>
 
       <p class="model-blurb" data-blurb></p>
@@ -128,7 +129,9 @@ const blurbs: Record<string, string> = {
         <span class="tool-chip-row" data-example-chips></span>
       </div>
 
-      <button class="tool-submit tool-submit--wide" type="submit">Predict</button>
+      <button class="tool-submit tool-submit--wide" type="submit">
+        Predict
+      </button>
     </form>
 
     <p class="tool-status" data-status role="status" aria-live="polite"></p>
@@ -148,8 +151,11 @@ const blurbs: Record<string, string> = {
     <section class="tool-card tool-colophon">
       <h2 class="tool-card-head u-caps">About these models</h2>
       <p>
-        The four models were developed at <a href="https://www.polymat.eu/" rel="noopener">Polymat</a
-        >, the Basque Center for Macromolecular Design and Engineering, and are described in the two
+        The four models were developed at{' '}
+        <a href="https://www.polymat.eu/" rel="noopener">
+          Polymat
+        </a>
+        , the Basque Center for Macromolecular Design and Engineering, and are described in the two
         papers below. The reactivity-ratio network was trained on more than 5,000 monomer pairs and
         outperforms the classical Q–e scheme; the other three came out of a later framework aimed at
         assessing bio-based monomers as replacements for conventional ones.
@@ -165,7 +171,12 @@ const blurbs: Record<string, string> = {
 
   {/* Data, not code — the Atlas's own vocabulary, so the page can tell a
       polymer from a monomer without asking anyone. */}
-  <script is:inline type="application/json" data-atlas-index set:html={JSON.stringify(polymerIndex)} />
+  <script
+    is:inline
+    type="application/json"
+    data-atlas-index
+    set:html={JSON.stringify(polymerIndex)}
+  />
   <script
     is:inline
     type="application/json"
@@ -315,7 +326,7 @@ const blurbs: Record<string, string> = {
           chip.dataset.example = name;
           chip.textContent = name;
           return chip;
-        })
+        }),
       );
 
       result.hidden = true;
@@ -352,7 +363,9 @@ const blurbs: Record<string, string> = {
 
       const wantsRepeatUnit = UI[model].takes === 'repeat-unit';
       const entry = atlas[text.toLowerCase()];
-      const namedLikeAPolymer = /poly|^nylon|^teflon|^kevlar|^perspex|^bakelite|rubber$/i.test(text);
+      const namedLikeAPolymer = /poly|^nylon|^teflon|^kevlar|^perspex|^bakelite|rubber$/i.test(
+        text,
+      );
 
       if (looksLikeSmiles(text)) {
         if (wantsRepeatUnit) {
@@ -465,7 +478,7 @@ const blurbs: Record<string, string> = {
       setStatus('Running the model…', 'working');
       const response = await predict(
         model,
-        b && b.ok ? { smiles1: a.smiles, smiles2: b.smiles } : { smiles: a.smiles }
+        b && b.ok ? { smiles1: a.smiles, smiles2: b.smiles } : { smiles: a.smiles },
       );
       submit.disabled = false;
 
@@ -474,7 +487,7 @@ const blurbs: Record<string, string> = {
           response.error.code === 'upstream_unavailable'
             ? 'The model service is not answering. The encyclopedia itself is unaffected; only this page needs it.'
             : response.error.message,
-          'error'
+          'error',
         );
         return;
       }
@@ -499,15 +512,15 @@ const blurbs: Record<string, string> = {
             cell.append(unit);
           }
           return cell;
-        })
+        }),
       );
 
       inputsList.replaceChildren(
         factRow(
           ui.labelB ? 'M<sub>1</sub>' : ui.takes === 'monomer' ? 'Monomer' : 'Repeat unit',
-          a.smiles
+          a.smiles,
         ),
-        ...(b && b.ok ? [factRow('M<sub>2</sub>', b.smiles)] : [])
+        ...(b && b.ok ? [factRow('M<sub>2</sub>', b.smiles)] : []),
       );
 
       // Shown only when the service reports which build answered — a number

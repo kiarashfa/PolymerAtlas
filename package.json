@@ -8,10 +8,12 @@
     "build": "astro build",
     "postbuild": "pagefind --site dist",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && npm run format:check",
     "brand": "node scripts/brand/brand.ts",
     "vendor:3dmol": "node -e \"require('fs').copyFileSync('node_modules/3dmol/build/3Dmol-min.js','public/vendor/3Dmol.min.js')\"",
-    "vendor:rdkit": "node -e \"const fs=require('fs');fs.mkdirSync('public/vendor/rdkit',{recursive:true});for(const f of ['RDKit_minimal.js','RDKit_minimal.wasm'])fs.copyFileSync('node_modules/@rdkit/rdkit/dist/'+f,'public/vendor/rdkit/'+f);fs.copyFileSync('node_modules/@rdkit/rdkit/LICENSE','public/vendor/rdkit/RDKit.LICENSE.txt')\""
+    "vendor:rdkit": "node -e \"const fs=require('fs');fs.mkdirSync('public/vendor/rdkit',{recursive:true});for(const f of ['RDKit_minimal.js','RDKit_minimal.wasm'])fs.copyFileSync('node_modules/@rdkit/rdkit/dist/'+f,'public/vendor/rdkit/'+f);fs.copyFileSync('node_modules/@rdkit/rdkit/LICENSE','public/vendor/rdkit/RDKit.LICENSE.txt')\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.2.1",
@@ -27,12 +29,14 @@
     "remark-math": "^6.0.0"
   },
   "devDependencies": {
+    "3dmol": "^2.5.5",
     "@astrojs/check": "^0.9.9",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "3dmol": "^2.5.5",
     "pagefind": "^1.5.2",
     "playwright-core": "^1.64.1",
+    "prettier": "3.9.10",
+    "prettier-plugin-astro": "1.1.2",
     "typescript": "^6.0.3"
   },
   "overrides": {

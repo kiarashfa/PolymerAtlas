@@ -50,26 +50,32 @@ const description =
 <Base title={title} description={description}>
   <article class={`era-c-${currentEra}`} data-pagefind-body data-pagefind-filter="type:person">
     <nav class="era-strip" aria-label="Eras" data-pagefind-ignore>
-      {
-        eras.map((era, i) => (
-          <a
-            class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
-            href={href(`/timeline/#era-${i}`)}
-            title={era.name}
-          >
-            <span class="era-strip-label">{eraShortName(era.name)}</span>
-          </a>
-        ))
-      }
+      {eras.map((era, i) => (
+        <a
+          class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
+          href={href(`/timeline/#era-${i}`)}
+          title={era.name}
+        >
+          <span class="era-strip-label">{eraShortName(era.name)}</span>
+        </a>
+      ))}
     </nav>
 
     <header class="hero">
       <p class="hero-eyebrow" data-pagefind-filter={`era:${eraShortName(data.era)}`}>
         {data.era}
       </p>
-      <div class="hero-year" data-pagefind-meta="year">{data.year_of_origin}</div>
-      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>{title}</h1>
-      {subtitle && <p class="hero-subtitle" data-pagefind-meta="subtitle">{subtitle}</p>}
+      <div class="hero-year" data-pagefind-meta="year">
+        {data.year_of_origin}
+      </div>
+      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="hero-subtitle" data-pagefind-meta="subtitle">
+          {subtitle}
+        </p>
+      )}
       <p class="hero-meta">
         <span class="chip">pioneer</span>
         <span class="sep">·</span>
@@ -82,17 +88,17 @@ const description =
       <nav class="rail" aria-label="Sections" data-pagefind-ignore>
         <ul class="rail-list">
           <li>
-            <a href="#narrative"><span class="rail-num">00</span> The Story</a>
+            <a href="#narrative">
+              <span class="rail-num">00</span> The Story
+            </a>
           </li>
-          {
-            PERSON_SECTIONS.map((s) => (
-              <li>
-                <a href={`#${s.id}`}>
-                  <span class="rail-num">{s.num}</span> {s.title}
-                </a>
-              </li>
-            ))
-          }
+          {PERSON_SECTIONS.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>
+                <span class="rail-num">{s.num}</span> {s.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -103,76 +109,72 @@ const description =
 
         <div class="data-blocks">
           <Section {...sec.biography}>
-            {
-              data.people.map((person) => (
-                <div class="bio-person">
-                  {data.people.length > 1 && <h3 class="bio-name">{person.full_name}</h3>}
-                  <dl class="fact-table">
-                    <FactRow label="Born">
-                      {person.born.year}, {person.born.place}
+            {data.people.map((person) => (
+              <div class="bio-person">
+                {data.people.length > 1 && <h3 class="bio-name">{person.full_name}</h3>}
+                <dl class="fact-table">
+                  <FactRow label="Born">
+                    {person.born.year}, {person.born.place}
+                  </FactRow>
+                  <FactRow label="Died">
+                    {person.died.year}, {person.died.place}
+                  </FactRow>
+                  <FactRow label="Nationality">{person.nationality}</FactRow>
+                  {person.institutions.length > 0 && (
+                    <FactRow label="Career">{person.institutions.join(' · ')}</FactRow>
+                  )}
+                  {person.nobel && (
+                    <FactRow label="Nobel Prize">
+                      {person.nobel.year}: <em>“{person.nobel.citation}”</em>
                     </FactRow>
-                    <FactRow label="Died">
-                      {person.died.year}, {person.died.place}
-                    </FactRow>
-                    <FactRow label="Nationality">{person.nationality}</FactRow>
-                    {person.institutions.length > 0 && (
-                      <FactRow label="Career">{person.institutions.join(' · ')}</FactRow>
-                    )}
-                    {person.nobel && (
-                      <FactRow label="Nobel Prize">
-                        {person.nobel.year}: <em>“{person.nobel.citation}”</em>
-                      </FactRow>
-                    )}
-                    <FactRow label="Wikipedia">
-                      <a class="ext-link" href={person.wikipedia_url} rel="noopener">
-                        {person.full_name}
-                        <span class="ext-mark" aria-hidden="true">↗</span>
-                      </a>
-                    </FactRow>
-                  </dl>
-                </div>
-              ))
-            }
+                  )}
+                  <FactRow label="Wikipedia">
+                    <a class="ext-link" href={person.wikipedia_url} rel="noopener">
+                      {person.full_name}
+                      <span class="ext-mark" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </FactRow>
+                </dl>
+              </div>
+            ))}
           </Section>
 
           <Section {...sec.milestones}>
-            {
-              data.milestones.length ? (
-                <dl class="fact-table">
-                  {data.milestones.map((m) => (
-                    <FactRow label={String(m.year)}>{m.event}</FactRow>
-                  ))}
-                </dl>
-              ) : (
-                <p class="none">not yet available</p>
-              )
-            }
+            {data.milestones.length ? (
+              <dl class="fact-table">
+                {data.milestones.map((m) => (
+                  <FactRow label={String(m.year)}>{m.event}</FactRow>
+                ))}
+              </dl>
+            ) : (
+              <p class="none">not yet available</p>
+            )}
           </Section>
 
           <Section {...sec.atlas}>
-            {
-              inAtlas.length ? (
-                <div class="cat-rows cat-rows--embed" data-pagefind-ignore>
-                  {inAtlas.map((row) => (
-                    <a class={`cat-row era-c-${eraIndex(row.era)}`} href={row.path}>
-                      <span class="cat-row-year">
-                        <b>{row.year}</b>
-                        <span class="type-badge">{row.concept ? 'concept' : 'polymer'}</span>
-                      </span>
-                      <span class="cat-row-main">
-                        <span class="cat-row-title">{row.title}</span>
-                        {row.subtitle && <span class="cat-row-sub">{row.subtitle}</span>}
-                      </span>
-                      <span class="cat-row-meta">
-                        <span class="cat-row-era">{eraShortName(row.era)}</span>
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              ) : (
-                <p class="none">no entries reference this figure yet</p>
-              )
-            }
+            {inAtlas.length ? (
+              <div class="cat-rows cat-rows--embed" data-pagefind-ignore>
+                {inAtlas.map((row) => (
+                  <a class={`cat-row era-c-${eraIndex(row.era)}`} href={row.path}>
+                    <span class="cat-row-year">
+                      <b>{row.year}</b>
+                      <span class="type-badge">{row.concept ? 'concept' : 'polymer'}</span>
+                    </span>
+                    <span class="cat-row-main">
+                      <span class="cat-row-title">{row.title}</span>
+                      {row.subtitle && <span class="cat-row-sub">{row.subtitle}</span>}
+                    </span>
+                    <span class="cat-row-meta">
+                      <span class="cat-row-era">{eraShortName(row.era)}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p class="none">no entries reference this figure yet</p>
+            )}
           </Section>
 
           <Section {...sec.references}>

@@ -11,7 +11,9 @@ import { href } from '../../lib/content';
 
 <div class="mol-pop" data-mol-pop hidden>
   <div class="mol-pop-panel" role="dialog" aria-label="Molecule" data-mol-panel>
-    <button class="mol-pop-close" type="button" data-mol-close aria-label="Close">×</button>
+    <button class="mol-pop-close" type="button" data-mol-close aria-label="Close">
+      ×
+    </button>
     <h2 class="mol-pop-name" data-mol-pop-name></h2>
     <div class="mol-pop-draw" data-mol-pop-draw></div>
     <dl class="mol-pop-facts" data-mol-pop-facts></dl>
@@ -73,7 +75,7 @@ import { href } from '../../lib/content';
     const margin = 12;
     const left = Math.min(
       Math.max(margin, rect.left + rect.width / 2 - width / 2),
-      window.innerWidth - width - margin
+      window.innerWidth - width - margin,
     );
 
     // The header is sticky, so the space above the trigger ends at its lower

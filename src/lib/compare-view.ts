@@ -29,7 +29,8 @@ const point = (v: CmpValue): number | null =>
   typeof v.v === 'number' ? v.v : v.lo != null && v.hi != null ? (v.lo + v.hi) / 2 : null;
 
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-const sup = (n: number) => (n < 0 ? '⁻' : '') + [...String(Math.abs(n))].map((d) => SUP[+d]).join('');
+const sup = (n: number) =>
+  (n < 0 ? '⁻' : '') + [...String(Math.abs(n))].map((d) => SUP[+d]).join('');
 
 /** A tick or axis label: short, and in typeset powers of ten where needed. */
 function fmt(v: number): string {
@@ -51,7 +52,8 @@ function niceTicks(lo: number, hi: number, count = 5): number[] {
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw;
   const out: number[] = [];
-  for (let t = Math.ceil(lo / step) * step; t <= hi + step * 1e-9; t += step) out.push(Number(t.toPrecision(12)));
+  for (let t = Math.ceil(lo / step) * step; t <= hi + step * 1e-9; t += step)
+    out.push(Number(t.toPrecision(12)));
   return out;
 }
 function decadeTicks(lo: number, hi: number): number[] {
@@ -92,7 +94,8 @@ function axisFor(meta: CmpPropMeta, system: UnitSystem): Axis {
     hi += 1;
   }
   const t = log
-    ? (v: number) => (v > 0 ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo) || 1) : 0)
+    ? (v: number) =>
+        v > 0 ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo) || 1) : 0
     : (v: number) => (v - lo) / (hi - lo);
   const ticks = log ? decadeTicks(lo, hi) : niceTicks(lo, hi);
   const powers = log && Math.log10(hi / lo) > 5;
@@ -101,7 +104,11 @@ function axisFor(meta: CmpPropMeta, system: UnitSystem): Axis {
 }
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
-function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, text?: string) {
+function el<K extends keyof SVGElementTagNameMap>(
+  tag: K,
+  attrs: Record<string, string | number>,
+  text?: string,
+) {
   const node = document.createElementNS(SVGNS, tag);
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
   if (text != null) node.textContent = text;
@@ -130,9 +137,10 @@ export function initCompare() {
     ? (q.get('view') as View)
     : 'table';
   const chartKeys = new Set(
-    (q.get('props') ?? '').split(',').filter((k) => chartable.some((c) => c.key === k))
+    (q.get('props') ?? '').split(',').filter((k) => chartable.some((c) => c.key === k)),
   );
-  if (!chartKeys.size) DEFAULT_CHART.forEach((k) => chartable.some((c) => c.key === k) && chartKeys.add(k));
+  if (!chartKeys.size)
+    DEFAULT_CHART.forEach((k) => chartable.some((c) => c.key === k) && chartKeys.add(k));
   let mapX = metaByKey.get(q.get('x') ?? '')?.chartable ? q.get('x')! : DEFAULT_MAP[0];
   let mapY = metaByKey.get(q.get('y') ?? '')?.chartable ? q.get('y')! : DEFAULT_MAP[1];
   let showEmpty = false;
@@ -140,18 +148,30 @@ export function initCompare() {
   let system: UnitSystem = storedUnits();
 
   const chosen = () =>
-    slots.map((id, i) => (id ? { p: byId.get(id)!, i } : null)).filter((x): x is { p: CmpPolymer; i: number } => !!x);
+    slots
+      .map((id, i) => (id ? { p: byId.get(id)!, i } : null))
+      .filter((x): x is { p: CmpPolymer; i: number } => !!x);
 
   // Written by hand rather than through URLSearchParams, which would encode
   // every comma: ids and property keys are plain slugs, and a shared link
   // should read as ?p=nylon,polycarbonate,polyether-ether-ketone.
   function writeUrl() {
     const parts: string[] = [];
-    if (slots.some(Boolean)) parts.push(`p=${slots.map((s) => s ?? '').join(',').replace(/,+$/, '')}`);
+    if (slots.some(Boolean))
+      parts.push(
+        `p=${slots
+          .map((s) => s ?? '')
+          .join(',')
+          .replace(/,+$/, '')}`,
+      );
     if (view !== 'table') parts.push(`view=${view}`);
     if (view === 'radar' || view === 'range') parts.push(`props=${[...chartKeys].join(',')}`);
     if (view === 'map') parts.push(`x=${mapX}`, `y=${mapY}`);
-    history.replaceState(history.state, '', parts.length ? `?${parts.join('&')}` : location.pathname);
+    history.replaceState(
+      history.state,
+      '',
+      parts.length ? `?${parts.join('&')}` : location.pathname,
+    );
   }
 
   // --------------------------------------------------------------- picker --
@@ -191,7 +211,9 @@ export function initCompare() {
       if (t.startsWith(query.toLowerCase())) return 1;
       return 2;
     };
-    return pool.filter((p) => words.every((w) => p.names.includes(w))).sort((a, b) => score(a) - score(b));
+    return pool
+      .filter((p) => words.every((w) => p.names.includes(w)))
+      .sort((a, b) => score(a) - score(b));
   }
 
   function wireCombo(body: HTMLElement, i: number) {
@@ -205,8 +227,11 @@ export function initCompare() {
       list.innerHTML = items.length
         ? items
             .map(
-              (p, k) => `<li role="option" class="cmp-option${k === 0 ? ' is-active' : ''}" data-pick="${p.id}"
-                 aria-selected="${k === 0}"><span>${esc(p.title)}</span><span class="cmp-option-year">${p.year}</span></li>`
+              (
+                p,
+                k,
+              ) => `<li role="option" class="cmp-option${k === 0 ? ' is-active' : ''}" data-pick="${p.id}"
+                 aria-selected="${k === 0}"><span>${esc(p.title)}</span><span class="cmp-option-year">${p.year}</span></li>`,
             )
             .join('')
         : '<li class="cmp-option cmp-option--none">No polymer in the Atlas by that name</li>';
@@ -230,7 +255,8 @@ export function initCompare() {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         if (list.hidden) open();
-        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % Math.max(1, items.length);
+        active =
+          (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % Math.max(1, items.length);
         mark();
       } else if (e.key === 'Enter') {
         e.preventDefault();
@@ -255,7 +281,8 @@ export function initCompare() {
     render();
     // Carry on filling: focus the next empty slot, if any.
     const next = slots.findIndex((s) => !s);
-    if (next >= 0 && chosen().length < SLOTS) root!.querySelector<HTMLInputElement>(`#cmp-in-${next}`)?.focus();
+    if (next >= 0 && chosen().length < SLOTS)
+      root!.querySelector<HTMLInputElement>(`#cmp-in-${next}`)?.focus();
   }
 
   root.addEventListener('click', (e) => {
@@ -314,7 +341,7 @@ export function initCompare() {
       const edit = d.querySelector('.cmp-count-edit');
       if (edit) edit.textContent = d.open ? 'done' : 'change';
     },
-    true
+    true,
   );
   root.addEventListener('change', (e) => {
     const sel = e.target as HTMLSelectElement;
@@ -351,7 +378,8 @@ export function initCompare() {
     const sel = chosen();
     root!.classList.toggle('has-selection', sel.length > 0);
     if (!sel.length && view !== 'map') {
-      stage.innerHTML = '<p class="cmp-empty">Choose a polymer above to begin, or try one of the sets.</p>';
+      stage.innerHTML =
+        '<p class="cmp-empty">Choose a polymer above to begin, or try one of the sets.</p>';
       return;
     }
     if (view === 'table') renderTable(sel);
@@ -377,9 +405,12 @@ export function initCompare() {
       return `<a class="cite" href="#cmp-src-${n}" title="${esc(title)}"><sup>[${n}]</sup></a>`;
     };
     const valueCell = (v: CmpValue | undefined) => {
-      if (!v || v.s === 'p') return '<span class="prop-empty prop-empty--placeholder">not yet available</span>';
-      if (v.s === 'n') return '<span class="prop-empty prop-empty--not_applicable">Not applicable</span>';
-      const text = v.t ?? valueText(v.v ?? null, v.lo ?? null, v.hi ?? null, v.u ?? '', system) ?? '—';
+      if (!v || v.s === 'p')
+        return '<span class="prop-empty prop-empty--placeholder">not yet available</span>';
+      if (v.s === 'n')
+        return '<span class="prop-empty prop-empty--not_applicable">Not applicable</span>';
+      const text =
+        v.t ?? valueText(v.v ?? null, v.lo ?? null, v.hi ?? null, v.u ?? '', system) ?? '—';
       return (
         `<span class="prop-value">${esc(text)}</span>` +
         (v.s === 'e' ? '<span class="prop-flag">estimate</span>' : '') +
@@ -388,8 +419,12 @@ export function initCompare() {
         (v.c ? `<span class="prop-conditions">${esc(v.c)}</span>` : '')
       );
     };
-    const bool = (b: boolean | null) => (b === null ? '<span class="none">not yet determined</span>' : b ? 'Yes' : 'No');
-    const chips = (xs: string[]) => (xs.length ? xs.map((x) => `<span class="chip">${esc(x)}</span>`).join(' ') : '<span class="none">—</span>');
+    const bool = (b: boolean | null) =>
+      b === null ? '<span class="none">not yet determined</span>' : b ? 'Yes' : 'No';
+    const chips = (xs: string[]) =>
+      xs.length
+        ? xs.map((x) => `<span class="chip">${esc(x)}</span>`).join(' ')
+        : '<span class="none">—</span>';
     const text = (x: string | null) => (x ? esc(x) : '<span class="none">—</span>');
 
     const row = (label: string, cells: string[]) =>
@@ -408,7 +443,7 @@ export function initCompare() {
     const head = `<thead><tr><th class="cmp-label" scope="col" aria-label="Property"></th>${sel
       .map(
         ({ p, i }) =>
-          `<th scope="col" class="cmp-col cmp-s${i + 1}"><a href="${p.path}">${esc(p.title)}</a><span class="cmp-col-meta">${p.year} · ${esc(p.eraName)}</span></th>`
+          `<th scope="col" class="cmp-col cmp-s${i + 1}"><a href="${p.path}">${esc(p.title)}</a><span class="cmp-col-meta">${p.year} · ${esc(p.eraName)}</span></th>`,
       )
       .join('')}</tr></thead>`;
 
@@ -418,33 +453,71 @@ export function initCompare() {
         sel.map(({ p }) =>
           p.structure
             ? `<div class="cmp-struct" data-struct-src="${p.structure}" aria-label="Repeat unit of ${esc(p.title)}"></div>`
-            : '<span class="none">no single repeat unit</span>'
-        )
+            : '<span class="none">no single repeat unit</span>',
+        ),
       ),
-      row('Type', sel.map(({ p }) => (p.facts.type === 'hub' ? 'polymer family (hub)' : `variant${p.facts.parent ? ` of ${esc(p.facts.parent)}` : ''}`))),
-      row('Polymer class', sel.map(({ p }) => text(p.facts.polymer_class))),
-      row('Chemical family', sel.map(({ p }) => chips(p.facts.family))),
-      row('Backbone', sel.map(({ p }) => text(p.facts.backbone))),
-      row('Polymerization', sel.map(({ p }) => chips(p.facts.mechanism))),
-      row('Resin ID code', sel.map(({ p }) => text(p.facts.resin))),
+      row(
+        'Type',
+        sel.map(({ p }) =>
+          p.facts.type === 'hub'
+            ? 'polymer family (hub)'
+            : `variant${p.facts.parent ? ` of ${esc(p.facts.parent)}` : ''}`,
+        ),
+      ),
+      row(
+        'Polymer class',
+        sel.map(({ p }) => text(p.facts.polymer_class)),
+      ),
+      row(
+        'Chemical family',
+        sel.map(({ p }) => chips(p.facts.family)),
+      ),
+      row(
+        'Backbone',
+        sel.map(({ p }) => text(p.facts.backbone)),
+      ),
+      row(
+        'Polymerization',
+        sel.map(({ p }) => chips(p.facts.mechanism)),
+      ),
+      row(
+        'Resin ID code',
+        sel.map(({ p }) => text(p.facts.resin)),
+      ),
     ];
     const byGroup = (g: string) => data.props.filter((m) => m.group === g);
     const gasKeys = [...new Set(sel.flatMap(({ p }) => Object.keys(p.gas)))];
-    const gasRows = () => gasKeys.flatMap((k) => {
-      const vals = sel.map(({ p }) => p.gas[k]);
-      if (!showEmpty && !vals.some(has)) return [];
-      const label = /^[A-Za-z]+\d/.test(k) ? k.replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[+d]) : k;
-      return [row(esc(label), vals.map(valueCell))];
-    });
+    const gasRows = () =>
+      gasKeys.flatMap((k) => {
+        const vals = sel.map(({ p }) => p.gas[k]);
+        if (!showEmpty && !vals.some(has)) return [];
+        const label = /^[A-Za-z]+\d/.test(k) ? k.replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[+d]) : k;
+        return [row(esc(label), vals.map(valueCell))];
+      });
     const processing = () => [
-      row('Methods', sel.map(({ p }) => chips(p.facts.methods))),
-      row('Drying required', sel.map(({ p }) => bool(p.facts.drying))),
+      row(
+        'Methods',
+        sel.map(({ p }) => chips(p.facts.methods)),
+      ),
+      row(
+        'Drying required',
+        sel.map(({ p }) => bool(p.facts.drying)),
+      ),
       ...propRows(byGroup('processing')),
     ];
     const environment = [
-      row('Recyclable', sel.map(({ p }) => bool(p.facts.recyclable))),
-      row('Biodegradable', sel.map(({ p }) => bool(p.facts.biodegradable))),
-      row('Applications', sel.map(({ p }) => chips(p.facts.sectors))),
+      row(
+        'Recyclable',
+        sel.map(({ p }) => bool(p.facts.recyclable)),
+      ),
+      row(
+        'Biodegradable',
+        sel.map(({ p }) => bool(p.facts.biodegradable)),
+      ),
+      row(
+        'Applications',
+        sel.map(({ p }) => chips(p.facts.sectors)),
+      ),
     ];
 
     // Built strictly top to bottom, so citation numbers run in reading order.
@@ -456,7 +529,10 @@ export function initCompare() {
       ['Resistance', () => propRows(byGroup('resistance'))],
       ['Gas permeability', gasRows],
       ['Processing', processing],
-      ['Molecular weight', () => propRows([...byGroup('molecularWeight'), ...byGroup('morphology')])],
+      [
+        'Molecular weight',
+        () => propRows([...byGroup('molecularWeight'), ...byGroup('morphology')]),
+      ],
       ['Environment & use', () => environment],
       ['Toxicity & safety', () => propRows(byGroup('toxicity'))],
     ];
@@ -488,7 +564,13 @@ export function initCompare() {
   function loadStructures() {
     stage.querySelectorAll<HTMLElement>('[data-struct-src]').forEach((box) => {
       const src = box.dataset.structSrc!;
-      if (!svgCache.has(src)) svgCache.set(src, fetch(src).then((r) => (r.ok ? r.text() : '')).catch(() => ''));
+      if (!svgCache.has(src))
+        svgCache.set(
+          src,
+          fetch(src)
+            .then((r) => (r.ok ? r.text() : ''))
+            .catch(() => ''),
+        );
       svgCache.get(src)!.then((svg) => {
         if (svg.includes('<svg')) box.innerHTML = svg;
       });
@@ -504,7 +586,10 @@ export function initCompare() {
         return `<div class="cmp-checks-group"><span class="cmp-checks-label u-caps">${esc(g.title)}</span>${metas
           .map((m) => {
             const dots = sel
-              .map(({ p, i }) => `<i class="cmp-dot cmp-s${i + 1}${has(p.props[m.key]) ? '' : ' is-missing'}"></i>`)
+              .map(
+                ({ p, i }) =>
+                  `<i class="cmp-dot cmp-s${i + 1}${has(p.props[m.key]) ? '' : ' is-missing'}"></i>`,
+              )
               .join('');
             return `<button type="button" class="cmp-check${chartKeys.has(m.key) ? ' is-on' : ''}" data-chart-key="${m.key}" aria-pressed="${chartKeys.has(m.key)}">${esc(m.label)}<span class="cmp-dots" aria-hidden="true">${dots}</span></button>`;
           })
@@ -519,7 +604,10 @@ export function initCompare() {
   }
   const legend = (sel: { p: CmpPolymer; i: number }[]) =>
     `<div class="cmp-legend">${sel
-      .map(({ p, i }) => `<span class="cmp-legend-item"><i class="cmp-dot cmp-s${i + 1}"></i>${esc(p.title)}</span>`)
+      .map(
+        ({ p, i }) =>
+          `<span class="cmp-legend-item"><i class="cmp-dot cmp-s${i + 1}"></i>${esc(p.title)}</span>`,
+      )
       .join('')}</div>`;
 
   // --- radar ------------------------------------------------------------------
@@ -528,7 +616,8 @@ export function initCompare() {
     stage.innerHTML = `${checklist(sel)}${legend(sel)}<div class="cmp-chart" data-chart></div>`;
     const host = stage.querySelector<HTMLElement>('[data-chart]')!;
     if (metas.length < 3) {
-      host.innerHTML = '<p class="cmp-empty">Choose at least three properties to draw the radar.</p>';
+      host.innerHTML =
+        '<p class="cmp-empty">Choose at least three properties to draw the radar.</p>';
       return;
     }
     const W = 640;
@@ -536,13 +625,26 @@ export function initCompare() {
     const cx = W / 2;
     const cy = H / 2 + 6;
     const R = 188;
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'cmp-svg cmp-radar', role: 'img', 'aria-label': 'Radar of the chosen properties' });
+    const svg = el('svg', {
+      viewBox: `0 0 ${W} ${H}`,
+      class: 'cmp-svg cmp-radar',
+      role: 'img',
+      'aria-label': 'Radar of the chosen properties',
+    });
     const axes = metas.map((m) => axisFor(m, system));
     const ang = (k: number) => (-90 + (360 / axes.length) * k) * (Math.PI / 180);
-    const at = (k: number, r: number): [number, number] => [cx + r * Math.cos(ang(k)), cy + r * Math.sin(ang(k))];
+    const at = (k: number, r: number): [number, number] => [
+      cx + r * Math.cos(ang(k)),
+      cy + r * Math.sin(ang(k)),
+    ];
 
     for (const f of [0.25, 0.5, 0.75, 1]) {
-      svg.append(el('polygon', { class: f === 1 ? 'cmp-ring cmp-ring--outer' : 'cmp-ring', points: axes.map((_, k) => at(k, R * f).join(',')).join(' ') }));
+      svg.append(
+        el('polygon', {
+          class: f === 1 ? 'cmp-ring cmp-ring--outer' : 'cmp-ring',
+          points: axes.map((_, k) => at(k, R * f).join(',')).join(' '),
+        }),
+      );
     }
     axes.forEach((a, k) => {
       const [x, y] = at(k, R);
@@ -550,10 +652,20 @@ export function initCompare() {
       const [lx, ly] = at(k, R + 22);
       const c = Math.cos(ang(k));
       const anchor = Math.abs(c) < 0.2 ? 'middle' : c > 0 ? 'start' : 'end';
-      const label = el('text', { x: lx, y: ly, class: 'cmp-axis-label', 'text-anchor': anchor, 'dominant-baseline': 'middle' });
+      const label = el('text', {
+        x: lx,
+        y: ly,
+        class: 'cmp-axis-label',
+        'text-anchor': anchor,
+        'dominant-baseline': 'middle',
+      });
       label.append(el('tspan', { x: lx, dy: '-0.35em' }, a.meta.label));
       label.append(
-        el('tspan', { x: lx, dy: '1.25em', class: 'cmp-axis-range' }, `${fmt(a.lo)}–${fmt(a.hi)} ${a.unit}${a.log ? ' · log' : ''}`.trim())
+        el(
+          'tspan',
+          { x: lx, dy: '1.25em', class: 'cmp-axis-range' },
+          `${fmt(a.lo)}–${fmt(a.hi)} ${a.unit}${a.log ? ' · log' : ''}`.trim(),
+        ),
       );
       svg.append(label);
     });
@@ -570,11 +682,14 @@ export function initCompare() {
       const g = el('g', { class: `cmp-series ${cls}` });
       const coords = pts.map((pt, k) => (pt ? at(k, pt.r) : null));
       if (coords.every(Boolean)) {
-        g.append(el('polygon', { class: 'cmp-area', points: coords.map((c) => c!.join(',')).join(' ') }));
+        g.append(
+          el('polygon', { class: 'cmp-area', points: coords.map((c) => c!.join(',')).join(' ') }),
+        );
       } else {
         coords.forEach((c, k) => {
           const d = coords[(k + 1) % coords.length];
-          if (c && d) g.append(el('line', { class: 'cmp-edge', x1: c[0], y1: c[1], x2: d[0], y2: d[1] }));
+          if (c && d)
+            g.append(el('line', { class: 'cmp-edge', x1: c[0], y1: c[1], x2: d[0], y2: d[1] }));
         });
         const missing = axes.filter((_, k) => !pts[k]).map((a) => a.meta.label);
         gaps.push(`${esc(p.short)} has no value yet for ${missing.map(esc).join(', ')}`);
@@ -596,7 +711,8 @@ export function initCompare() {
       svg.append(g);
     }
     host.append(svg);
-    if (gaps.length) host.insertAdjacentHTML('beforeend', `<p class="cmp-note cmp-gaps">${gaps.join('. ')}.</p>`);
+    if (gaps.length)
+      host.insertAdjacentHTML('beforeend', `<p class="cmp-note cmp-gaps">${gaps.join('. ')}.</p>`);
   }
 
   // --- range bars ---------------------------------------------------------------
@@ -609,7 +725,10 @@ export function initCompare() {
         const atlas = data.polymers
           .map((p) => ({ p, v: p.props[m.key] }))
           .filter((x) => has(x.v) && point(x.v) != null)
-          .map(({ p, v }) => `<i class="cmp-rug" style="left:${pos(point(v)!)}" title="${esc(p.short)}"></i>`)
+          .map(
+            ({ p, v }) =>
+              `<i class="cmp-rug" style="left:${pos(point(v)!)}" title="${esc(p.short)}"></i>`,
+          )
           .join('');
         const marks = sel
           .map(({ p, i }) => {
@@ -658,27 +777,60 @@ export function initCompare() {
     const m = { l: 70, r: 26, t: 18, b: 56 };
     const X = (v: number) => m.l + clamp01(ax.t(v)) * (W - m.l - m.r);
     const Y = (v: number) => H - m.b - clamp01(ay.t(v)) * (H - m.t - m.b);
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'cmp-svg cmp-map', role: 'img', 'aria-label': `${ay.meta.label} against ${ax.meta.label}` });
+    const svg = el('svg', {
+      viewBox: `0 0 ${W} ${H}`,
+      class: 'cmp-svg cmp-map',
+      role: 'img',
+      'aria-label': `${ay.meta.label} against ${ax.meta.label}`,
+    });
 
     for (const t of ax.ticks) {
       svg.append(el('line', { class: 'cmp-grid', x1: X(t), x2: X(t), y1: m.t, y2: H - m.b }));
-      svg.append(el('text', { class: 'cmp-tick', x: X(t), y: H - m.b + 18, 'text-anchor': 'middle' }, ax.label(t)));
+      svg.append(
+        el(
+          'text',
+          { class: 'cmp-tick', x: X(t), y: H - m.b + 18, 'text-anchor': 'middle' },
+          ax.label(t),
+        ),
+      );
     }
     for (const t of ay.ticks) {
       svg.append(el('line', { class: 'cmp-grid', x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }));
-      svg.append(el('text', { class: 'cmp-tick', x: m.l - 8, y: Y(t), 'text-anchor': 'end', 'dominant-baseline': 'middle' }, ay.label(t)));
+      svg.append(
+        el(
+          'text',
+          {
+            class: 'cmp-tick',
+            x: m.l - 8,
+            y: Y(t),
+            'text-anchor': 'end',
+            'dominant-baseline': 'middle',
+          },
+          ay.label(t),
+        ),
+      );
     }
     svg.append(el('line', { class: 'cmp-axis', x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
     svg.append(el('line', { class: 'cmp-axis', x1: m.l, x2: m.l, y1: m.t, y2: H - m.b }));
     svg.append(
-      el('text', { class: 'cmp-axis-title', x: (m.l + W - m.r) / 2, y: H - 12, 'text-anchor': 'middle' }, `${ax.meta.label} (${ax.unit || 'no unit'})${ax.log ? ' · log scale' : ''}`)
+      el(
+        'text',
+        { class: 'cmp-axis-title', x: (m.l + W - m.r) / 2, y: H - 12, 'text-anchor': 'middle' },
+        `${ax.meta.label} (${ax.unit || 'no unit'})${ax.log ? ' · log scale' : ''}`,
+      ),
     );
     svg.append(
       el(
         'text',
-        { class: 'cmp-axis-title', x: 16, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 16 ${(m.t + H - m.b) / 2})` },
-        `${ay.meta.label} (${ay.unit || 'no unit'})${ay.log ? ' · log scale' : ''}`
-      )
+        {
+          class: 'cmp-axis-title',
+          x: 16,
+          y: (m.t + H - m.b) / 2,
+          'text-anchor': 'middle',
+          transform: `rotate(-90 16 ${(m.t + H - m.b) / 2})`,
+        },
+        `${ay.meta.label} (${ay.unit || 'no unit'})${ay.log ? ' · log scale' : ''}`,
+      ),
     );
 
     const selected = new Map(sel.map(({ p, i }) => [p.id, i]));
@@ -716,23 +868,45 @@ export function initCompare() {
         const y0 = vy.hi != null ? Y(ay.conv(Math.max(vy.lo!, vy.hi))) : y;
         const y1 = vy.lo != null ? Y(ay.conv(Math.min(vy.lo, vy.hi!))) : y;
         if (x1 - x0 > 1 || y1 - y0 > 1) {
-          g.append(el('rect', { class: 'cmp-bubble', x: Math.min(x0, x1) - 5, y: Math.min(y0, y1) - 5, width: Math.abs(x1 - x0) + 10, height: Math.abs(y1 - y0) + 10, rx: 8 }));
+          g.append(
+            el('rect', {
+              class: 'cmp-bubble',
+              x: Math.min(x0, x1) - 5,
+              y: Math.min(y0, y1) - 5,
+              width: Math.abs(x1 - x0) + 10,
+              height: Math.abs(y1 - y0) + 10,
+              rx: 8,
+            }),
+          );
         }
         g.append(el('circle', { class: 'cmp-hit', cx: x, cy: y, r: 11 }));
         g.append(el('circle', { class: 'cmp-point cmp-point--big', cx: x, cy: y, r: 6.5 }));
         const right = x < W - 170;
-        g.append(el('text', { class: 'cmp-point-label', x: right ? x + 11 : x - 11, y: y - 9, 'text-anchor': right ? 'start' : 'end' }, p.short));
+        g.append(
+          el(
+            'text',
+            {
+              class: 'cmp-point-label',
+              x: right ? x + 11 : x - 11,
+              y: y - 9,
+              'text-anchor': right ? 'start' : 'end',
+            },
+            p.short,
+          ),
+        );
         front.append(g);
       }
     }
     svg.append(back, front);
     host.append(svg);
-    const missing = sel.filter(({ p }) => !has(p.props[mapX]) || !has(p.props[mapY])).map(({ p }) => esc(p.short));
+    const missing = sel
+      .filter(({ p }) => !has(p.props[mapX]) || !has(p.props[mapY]))
+      .map(({ p }) => esc(p.short));
     host.insertAdjacentHTML(
       'beforeend',
       `<p class="cmp-note">${plotted} of ${data.polymers.length} polymers have both values and are plotted.${
         missing.length ? ` Not on the map, for want of a value: ${missing.join(', ')}.` : ''
-      }${free ? ' Click any grey point to add it to the comparison.' : ''}</p>`
+      }${free ? ' Click any grey point to add it to the comparison.' : ''}</p>`,
     );
   }
 
@@ -742,9 +916,13 @@ export function initCompare() {
     render();
   };
   document.addEventListener(UNITS_CHANGE_EVENT, onUnits);
-  document.addEventListener('astro:before-swap', () => document.removeEventListener(UNITS_CHANGE_EVENT, onUnits), {
-    once: true,
-  });
+  document.addEventListener(
+    'astro:before-swap',
+    () => document.removeEventListener(UNITS_CHANGE_EVENT, onUnits),
+    {
+      once: true,
+    },
+  );
 
   if (view !== 'table') {
     root.querySelectorAll<HTMLElement>('[data-view]').forEach((b) => {

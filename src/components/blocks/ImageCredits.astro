@@ -25,26 +25,24 @@ const sourceName = (url: string) =>
     : url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
 ---
 
-{
-  images.length > 0 && (
-    <>
-      <p class="sub-head">Illustrations</p>
-      <ol class="img-credits">
-        {images.map((im, i) => (
-          <li class="img-credit">
-            <span class="img-credit-n">Plate {roman(i + 1)}</span>
-            <span class="img-credit-body">
-              <span class="img-credit-subject">{im.caption ?? im.alt}</span>
-              <span class="img-credit-meta">
-                {im.author} · {im.license}
-              </span>
-              <a class="img-credit-url" href={im.source_url} rel="noopener">
-                {sourceName(im.source_url)}
-              </a>
+{images.length > 0 && (
+  <>
+    <p class="sub-head">Illustrations</p>
+    <ol class="img-credits">
+      {images.map((im, i) => (
+        <li class="img-credit">
+          <span class="img-credit-n">Plate {roman(i + 1)}</span>
+          <span class="img-credit-body">
+            <span class="img-credit-subject">{im.caption ?? im.alt}</span>
+            <span class="img-credit-meta">
+              {im.author} · {im.license}
             </span>
-          </li>
-        ))}
-      </ol>
-    </>
-  )
-}
+            <a class="img-credit-url" href={im.source_url} rel="noopener">
+              {sourceName(im.source_url)}
+            </a>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </>
+)}

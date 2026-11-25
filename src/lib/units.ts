@@ -62,7 +62,7 @@ export function assembleValue(
   min: number | null,
   max: number | null,
   unit: string,
-  fmt: (v: number) => string
+  fmt: (v: number) => string,
 ): string | null {
   const hasRange = min != null && max != null;
   const range = hasRange ? `${fmt(min)}–${fmt(max)}` : null;
@@ -81,7 +81,7 @@ export function siText(
   value: number | null,
   min: number | null,
   max: number | null,
-  unit: string
+  unit: string,
 ): string | null {
   return assembleValue(value, min, max, unit, decimal);
 }
@@ -91,7 +91,7 @@ export function imperialText(
   value: number | null,
   min: number | null,
   max: number | null,
-  unit: string
+  unit: string,
 ): string | null {
   const rule = IMPERIAL_RULES[unit.trim()];
   if (!rule) return null;
@@ -128,7 +128,10 @@ export function valueText(
   min: number | null,
   max: number | null,
   unit: string,
-  system: UnitSystem
+  system: UnitSystem,
 ): string | null {
-  return (system === 'imperial' ? imperialText(value, min, max, unit) : null) ?? siText(value, min, max, unit);
+  return (
+    (system === 'imperial' ? imperialText(value, min, max, unit) : null) ??
+    siText(value, min, max, unit)
+  );
 }

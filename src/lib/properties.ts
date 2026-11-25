@@ -25,12 +25,12 @@ export interface RatedProp {
   get: (d: PolymerData) => Rated;
 }
 
-const n = (
-  key: string,
-  label: string,
-  get: NumericProp['get'],
-  chartable = true
-): NumericProp => ({ key, label, get, chartable });
+const n = (key: string, label: string, get: NumericProp['get'], chartable = true): NumericProp => ({
+  key,
+  label,
+  get,
+  chartable,
+});
 
 export const NUMERIC = {
   physical: [
@@ -46,7 +46,7 @@ export const NUMERIC = {
     n(
       'electrical_conductivity',
       'Electrical conductivity',
-      (d) => d.physical.electrical_conductivity
+      (d) => d.physical.electrical_conductivity,
     ),
   ],
   thermal: [
@@ -63,7 +63,7 @@ export const NUMERIC = {
     n(
       'tensile_strength_at_break',
       'Tensile strength at break',
-      (d) => d.mechanical.tensile_strength_at_break
+      (d) => d.mechanical.tensile_strength_at_break,
     ),
     n('elongation_at_break', 'Elongation at break', (d) => d.mechanical.elongation_at_break),
     n('impact_izod', 'Impact strength (Izod)', (d) => d.mechanical.impact_izod),
@@ -74,27 +74,23 @@ export const NUMERIC = {
     n(
       'coefficient_of_friction',
       'Coefficient of friction',
-      (d) => d.mechanical.coefficient_of_friction
+      (d) => d.mechanical.coefficient_of_friction,
     ),
   ],
   resistance: [
     n(
       'limiting_oxygen_index',
       'Limiting oxygen index',
-      (d) => d.chemical_resistance.limiting_oxygen_index
+      (d) => d.chemical_resistance.limiting_oxygen_index,
     ),
     n(
       'solubility_parameter',
       'Solubility parameter (δ)',
-      (d) => d.chemical_resistance.solubility_parameter
+      (d) => d.chemical_resistance.solubility_parameter,
     ),
   ],
   processing: [
-    n(
-      'processing_temp_range',
-      'Processing temperature',
-      (d) => d.processing.processing_temp_range
-    ),
+    n('processing_temp_range', 'Processing temperature', (d) => d.processing.processing_temp_range),
     n('shrinkage_rate', 'Shrinkage rate', (d) => d.processing.shrinkage_rate),
   ],
   toxicity: [
@@ -104,14 +100,9 @@ export const NUMERIC = {
       'nfpa_flammability',
       'NFPA flammability',
       (d) => d.toxicity_safety.nfpa_flammability_rating,
-      false
+      false,
     ),
-    n(
-      'nfpa_reactivity',
-      'NFPA reactivity',
-      (d) => d.toxicity_safety.nfpa_reactivity_rating,
-      false
-    ),
+    n('nfpa_reactivity', 'NFPA reactivity', (d) => d.toxicity_safety.nfpa_reactivity_rating, false),
   ],
   molecularWeight: [
     n('mn', 'Number average (Mn)', (d) => d.structure_morphology.molecular_weight.mn),
@@ -122,14 +113,18 @@ export const NUMERIC = {
     n(
       'crystallinity',
       'Typical crystallinity',
-      (d) => d.structure_morphology.crystallinity_typical
+      (d) => d.structure_morphology.crystallinity_typical,
     ),
   ],
 } satisfies Record<string, NumericProp[]>;
 
 export const RATED = {
   resistance: [
-    { key: 'weathering_uv', label: 'Weathering / UV', get: (d) => d.chemical_resistance.weathering_uv },
+    {
+      key: 'weathering_uv',
+      label: 'Weathering / UV',
+      get: (d) => d.chemical_resistance.weathering_uv,
+    },
     {
       key: 'hydrolysis_resistance',
       label: 'Hydrolysis resistance',

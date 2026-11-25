@@ -21,11 +21,10 @@ interface Props {
   /** Small-caps label above the photograph, e.g. "Plate III". */
   label?: string;
 }
-const { src, alt, caption, source_url, author, license, attribution_text, label } =
-  Astro.props;
+const { src, alt, caption, source_url, author, license, attribution_text, label } = Astro.props;
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/**/*.{png,jpg,jpeg,webp,avif,svg}'
+  '../../assets/**/*.{png,jpg,jpeg,webp,avif,svg}',
 );
 const key = src.replace(/^~\//, '../../');
 const loader = images[key];
@@ -47,22 +46,20 @@ const credit = host ?? attribution_text ?? author ?? license ?? null;
   <span class="plate-glass">
     <Image src={image} alt={alt} class="plate-img" widths={[560, 900, 1400]} />
   </span>
-  {
-    (caption || credit) && (
-      <figcaption class="plate-caption">
-        {caption}
-        {credit && (
-          <span class="plate-credit">
-            {source_url ? (
-              <a href={source_url} rel="noopener">
-                {credit}
-              </a>
-            ) : (
-              <>{credit}</>
-            )}
-          </span>
-        )}
-      </figcaption>
-    )
-  }
+  {(caption || credit) && (
+    <figcaption class="plate-caption">
+      {caption}
+      {credit && (
+        <span class="plate-credit">
+          {source_url ? (
+            <a href={source_url} rel="noopener">
+              {credit}
+            </a>
+          ) : (
+            <>{credit}</>
+          )}
+        </span>
+      )}
+    </figcaption>
+  )}
 </figure>

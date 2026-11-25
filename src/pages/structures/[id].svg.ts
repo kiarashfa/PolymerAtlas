@@ -13,7 +13,12 @@ const drawings = import.meta.glob<string>('../../assets/structures/*.svg', {
 
 export const getStaticPaths: GetStaticPaths = () =>
   Object.entries(drawings).map(([path, svg]) => ({
-    params: { id: path.split('/').pop()!.replace(/\.svg$/, '') },
+    params: {
+      id: path
+        .split('/')
+        .pop()!
+        .replace(/\.svg$/, ''),
+    },
     props: { svg },
   }));
 

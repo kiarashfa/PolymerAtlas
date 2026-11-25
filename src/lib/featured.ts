@@ -34,7 +34,7 @@ export interface OpeningPage {
 }
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/**/*.{png,jpg,jpeg,webp,avif}'
+  '../assets/**/*.{png,jpg,jpeg,webp,avif}',
 );
 
 const escapeHtml = (s: string) =>
@@ -56,7 +56,8 @@ function proseHtml(block: string): string {
 }
 
 // A full stop after one of these is not the end of a sentence.
-const NOT_A_STOP = /(?:\b[A-Z]|\b(?:Mr|Mrs|Dr|St|Co|Inc|Ltd|Jr|Sr|No|vs|ca|approx|e\.g|i\.e|cf|Fig))\.$/;
+const NOT_A_STOP =
+  /(?:\b[A-Z]|\b(?:Mr|Mrs|Dr|St|Co|Inc|Ltd|Jr|Sr|No|vs|ca|approx|e\.g|i\.e|cf|Fig))\.$/;
 
 function sentences(paragraph: string): string[] {
   const out: string[] = [];
@@ -116,7 +117,7 @@ export async function openingPages(): Promise<OpeningPage[]> {
     [...polymers.map((e) => e.narrative), ...concepts.map((c) => c.narrative)].map((n) => [
       n.data.id,
       n.body ?? '',
-    ])
+    ]),
   );
   const pages: OpeningPage[] = [];
   for (const r of records) {

@@ -24,7 +24,10 @@ const svgFiles = import.meta.glob<string>('../../assets/structures/*.svg', {
 });
 const svgByKey = new Map(
   Object.entries(svgFiles).map(([path, markup]) => [
-    path.split('/').pop()!.replace(/\.svg$/, ''),
+    path
+      .split('/')
+      .pop()!
+      .replace(/\.svg$/, ''),
     markup,
   ]),
 );
@@ -45,74 +48,84 @@ const drawn = forms.filter((f) => svgByKey.has(f.asset));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-{
-  drawn.length > 0 && (
-    <figure
-      class="struct"
-      data-pagefind-ignore
-      data-struct
-      data-assets={JSON.stringify(Object.fromEntries(drawn.map((f) => [f.key, f.asset])))}
-      data-model-base={`${base}/structures/`}
-      data-mol-url={`${base}/vendor/3Dmol.min.js`}
-    >
-      <div class="struct-stage">
-        {drawn.map((f, i) => (
-          <div class="struct-2d" data-form={f.key} hidden={i !== 0} set:html={svgByKey.get(f.asset)} />
-        ))}
-        <div class="struct-3d" hidden>
-          <div class="struct-canvas" data-viewer />
-          <p class="struct-loading" data-loading>
-            fetching the model…
-          </p>
+{drawn.length > 0 && (
+  <figure
+    class="struct"
+    data-pagefind-ignore
+    data-struct
+    data-assets={JSON.stringify(Object.fromEntries(drawn.map((f) => [f.key, f.asset])))}
+    data-model-base={`${base}/structures/`}
+    data-mol-url={`${base}/vendor/3Dmol.min.js`}
+  >
+    <div class="struct-stage">
+      {drawn.map((f, i) => (
+        <div
+          class="struct-2d"
+          data-form={f.key}
+          hidden={i !== 0}
+          set:html={svgByKey.get(f.asset)}
+        />
+      ))}
+      <div class="struct-3d" hidden>
+        <div class="struct-canvas" data-viewer />
+        <p class="struct-loading" data-loading>
+          fetching the model…
+        </p>
+      </div>
+    </div>
+
+    <figcaption class="struct-caption">
+      <div class="struct-controls">
+        <div class="struct-pair" role="group" aria-label="structure view">
+          <button type="button" class="struct-btn is-active" data-view="2d" aria-pressed="true">
+            2D
+          </button>
+          <button type="button" class="struct-btn" data-view="3d" aria-pressed="false">
+            3D
+          </button>
+        </div>
+
+        {drawn.length > 1 && (
+          <div class="struct-pair struct-pair--forms" role="group" aria-label="configuration">
+            {drawn.map((f, i) => (
+              <button
+                type="button"
+                class:list={['struct-btn', { 'is-active': i === 0 }]}
+                data-form-btn={f.key}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div
+          class="struct-pair struct-pair--models"
+          hidden
+          data-model-group
+          role="group"
+          aria-label="model size"
+        >
+          <button type="button" class="struct-btn is-active" data-model="unit" aria-pressed="true">
+            one unit
+          </button>
+          <button type="button" class="struct-btn" data-model="trimer" aria-pressed="false">
+            three units
+          </button>
         </div>
       </div>
 
-      <figcaption class="struct-caption">
-        <div class="struct-controls">
-          <div class="struct-pair" role="group" aria-label="structure view">
-            <button type="button" class="struct-btn is-active" data-view="2d" aria-pressed="true">
-              2D
-            </button>
-            <button type="button" class="struct-btn" data-view="3d" aria-pressed="false">
-              3D
-            </button>
-          </div>
-
-          {drawn.length > 1 && (
-            <div class="struct-pair struct-pair--forms" role="group" aria-label="configuration">
-              {drawn.map((f, i) => (
-                <button
-                  type="button"
-                  class:list={['struct-btn', { 'is-active': i === 0 }]}
-                  data-form-btn={f.key}
-                  aria-pressed={i === 0 ? 'true' : 'false'}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+      {drawn.map((f, i) => (
+        <p class="struct-note" data-note={f.key} hidden={i !== 0}>
+          {f.note ?? (
+            <span class="struct-note-quiet">{data.name.split(/[(:]/)[0].trim()} repeat unit</span>
           )}
-
-          <div class="struct-pair struct-pair--models" hidden data-model-group role="group" aria-label="model size">
-            <button type="button" class="struct-btn is-active" data-model="unit" aria-pressed="true">
-              one unit
-            </button>
-            <button type="button" class="struct-btn" data-model="trimer" aria-pressed="false">
-              three units
-            </button>
-          </div>
-        </div>
-
-        {drawn.map((f, i) => (
-          <p class="struct-note" data-note={f.key} hidden={i !== 0}>
-            {f.note ?? <span class="struct-note-quiet">{data.name.split(/[(:]/)[0].trim()} repeat unit</span>}
-          </p>
-        ))}
-      </figcaption>
-
-    </figure>
-  )
-}
+        </p>
+      ))}
+    </figcaption>
+  </figure>
+)}
 
 <script>
   // Wired on every page load, including View Transition swaps, and guarded so a
@@ -163,9 +176,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         fig.querySelectorAll<HTMLElement>('[data-note]').forEach((el) => {
           el.hidden = el.dataset.note !== key;
         });
-        fig.querySelectorAll<HTMLElement>('[data-form-btn]').forEach((b) =>
-          setPressed(b, b.dataset.formBtn === key),
-        );
+        fig
+          .querySelectorAll<HTMLElement>('[data-form-btn]')
+          .forEach((b) => setPressed(b, b.dataset.formBtn === key));
         if (!pane3d!.hidden) void loadModel();
       }
 
@@ -222,7 +235,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             { stick: { radius: 0.13, color: carbon }, sphere: { scale: 0.26, color: carbon } },
           );
           viewer.zoomTo();
-          viewer.zoom(1.25);   // zoomTo leaves a wide margin for a small molecule
+          viewer.zoom(1.25); // zoomTo leaves a wide margin for a small molecule
           viewer.render();
           loading!.hidden = true;
         } catch {
@@ -238,9 +251,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           el.hidden = is3d || el.dataset.form !== form;
         });
         modelGroup!.hidden = !is3d;
-        fig.querySelectorAll<HTMLElement>('[data-view]').forEach((b) =>
-          setPressed(b, (b.dataset.view === '3d') === is3d),
-        );
+        fig
+          .querySelectorAll<HTMLElement>('[data-view]')
+          .forEach((b) => setPressed(b, (b.dataset.view === '3d') === is3d));
         stage!.classList.toggle('is-3d', is3d);
         if (is3d) void loadModel();
       }
@@ -252,9 +265,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         else if (btn.dataset.formBtn) showForm(btn.dataset.formBtn);
         else if (btn.dataset.model) {
           size = btn.dataset.model === 'trimer' ? 'trimer' : 'unit';
-          fig.querySelectorAll<HTMLElement>('[data-model]').forEach((b) =>
-            setPressed(b, b.dataset.model === size),
-          );
+          fig
+            .querySelectorAll<HTMLElement>('[data-model]')
+            .forEach((b) => setPressed(b, b.dataset.model === size));
           void loadModel();
         }
       });

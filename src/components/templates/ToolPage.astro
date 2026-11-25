@@ -28,30 +28,28 @@ const { title, description, eyebrow, lede, plate = false, colophon } = Astro.pro
 
 <Base title={title} description={description}>
   <main class="tool">
-    {
-      plate ? (
-        <header class="title-plate-wrap">
-          <div class="title-plate">
-            <span class="title-plate-corner" aria-hidden="true" />
-            <p class="title-plate-eyebrow u-caps">{eyebrow}</p>
-            <AtlasMark class="title-plate-mark" size={112} />
-            <h1 class="title-plate-title">{title}</h1>
-            <div class="title-plate-rule" aria-hidden="true">
-              ❦
-            </div>
-            <p class="title-plate-lede">{lede}</p>
-            {colophon && <p class="title-plate-colophon u-caps">{colophon}</p>}
-            <slot name="plate-actions" />
+    {plate ? (
+      <header class="title-plate-wrap">
+        <div class="title-plate">
+          <span class="title-plate-corner" aria-hidden="true" />
+          <p class="title-plate-eyebrow u-caps">{eyebrow}</p>
+          <AtlasMark class="title-plate-mark" size={112} />
+          <h1 class="title-plate-title">{title}</h1>
+          <div class="title-plate-rule" aria-hidden="true">
+            ❦
           </div>
-        </header>
-      ) : (
-        <header class="cat-head">
-          <p class="tool-eyebrow u-caps">{eyebrow}</p>
-          <h1 class="cat-title">{title}</h1>
-          <p class="cat-sub">{lede}</p>
-        </header>
-      )
-    }
+          <p class="title-plate-lede">{lede}</p>
+          {colophon && <p class="title-plate-colophon u-caps">{colophon}</p>}
+          <slot name="plate-actions" />
+        </div>
+      </header>
+    ) : (
+      <header class="cat-head">
+        <p class="tool-eyebrow u-caps">{eyebrow}</p>
+        <h1 class="cat-title">{title}</h1>
+        <p class="cat-sub">{lede}</p>
+      </header>
+    )}
     <slot />
   </main>
 </Base>

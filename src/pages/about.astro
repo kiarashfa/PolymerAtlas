@@ -20,8 +20,28 @@ const records = await catalogueIndex();
 
 // Counts are written out in words, as a book would set them, and derived so
 // they never go stale as entries are added.
-const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const ONES = [
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+  'thirteen',
+  'fourteen',
+  'fifteen',
+  'sixteen',
+  'seventeen',
+  'eighteen',
+  'nineteen',
+];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 function words(n: number): string {
   if (n < 20) return ONES[n];
@@ -90,25 +110,38 @@ const support = [
         rather than hides:
       </p>
       <dl class="about-states">
-        <dt><span class="prop-value">1.14 g/cm³</span><sup class="cite">[1]</sup></dt>
+        <dt>
+          <span class="prop-value">1.14 g/cm³</span>
+          <sup class="cite">[1]</sup>
+        </dt>
         <dd>Read in the cited source.</dd>
-        <dt><span class="prop-value">1.14 g/cm³</span><span class="prop-flag">estimate</span></dt>
+        <dt>
+          <span class="prop-value">1.14 g/cm³</span>
+          <span class="prop-flag">estimate</span>
+        </dt>
         <dd>Inferred from a family's typical range rather than measured, and marked as such.</dd>
-        <dt><span class="prop-empty">not yet available</span></dt>
+        <dt>
+          <span class="prop-empty">not yet available</span>
+        </dt>
         <dd>Nobody has found a sourced value yet. It is a gap, and it says so.</dd>
-        <dt><span class="prop-empty">Not applicable</span></dt>
-        <dd>The property does not exist for this material, like a melting point for a thermoset.</dd>
+        <dt>
+          <span class="prop-empty">Not applicable</span>
+        </dt>
+        <dd>
+          The property does not exist for this material, like a melting point for a thermoset.
+        </dd>
       </dl>
     </section>
 
     <section class="tool-card tool-colophon">
       <h2 class="tool-card-head u-caps">Where it comes from</h2>
       <p>
-        Property values are taken from two reference handbooks, Wypych's <em>Handbook of Polymers</em>
-        and Mark's <em>Polymer Data Handbook</em>, and from the literature and encyclopedias each entry
-        cites. The photographs are historical images from Wikimedia Commons, each credited with its
-        author and licence in the entry's Illustrations list. The chemical structures are drawn for
-        the Atlas in one house style, in two dimensions and in three.
+        Property values are taken from two reference handbooks, Wypych's{' '}
+        <em>Handbook of Polymers</em>
+        and Mark's <em>Polymer Data Handbook</em>, and from the literature and encyclopedias each
+        entry cites. The photographs are historical images from Wikimedia Commons, each credited
+        with its author and licence in the entry's Illustrations list. The chemical structures are
+        drawn for the Atlas in one house style, in two dimensions and in three.
       </p>
     </section>
 
@@ -116,18 +149,16 @@ const support = [
       <h2 class="tool-card-head u-caps">Contact</h2>
       <p>Corrections, additions and arguments about attribution are all welcome.</p>
       <div class="support-row">
-        {
-          contacts.map((c) => (
-            <a
-              class="support-link"
-              href={c.href}
-              target={c.href.startsWith('mailto:') ? undefined : '_blank'}
-              rel="noopener"
-            >
-              {c.label}
-            </a>
-          ))
-        }
+        {contacts.map((c) => (
+          <a
+            class="support-link"
+            href={c.href}
+            target={c.href.startsWith('mailto:') ? undefined : '_blank'}
+            rel="noopener"
+          >
+            {c.label}
+          </a>
+        ))}
       </div>
     </section>
 
@@ -139,19 +170,12 @@ const support = [
         photographs, and the evenings spent checking both.
       </p>
       <div class="support-row">
-        {
-          support.map((s) => (
-            <a
-              class="support-link support-link--give"
-              href={s.href}
-              target="_blank"
-              rel="noopener"
-            >
-              <Fragment set:html={s.glyph} />
-              {s.label}
-            </a>
-          ))
-        }
+        {support.map((s) => (
+          <a class="support-link support-link--give" href={s.href} target="_blank" rel="noopener">
+            <Fragment set:html={s.glyph} />
+            {s.label}
+          </a>
+        ))}
       </div>
     </section>
   </div>

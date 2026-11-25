@@ -89,7 +89,10 @@ async function getJson<T>(url: string): Promise<ApiResult<T>> {
   try {
     body = await response.json();
   } catch {
-    return { ok: false, error: { code: 'network', message: 'The service returned an unreadable reply.' } };
+    return {
+      ok: false,
+      error: { code: 'network', message: 'The service returned an unreadable reply.' },
+    };
   }
 
   if (!response.ok) {
@@ -161,7 +164,7 @@ async function fetchMolecule(
   query: string,
   kind: 'name' | 'smiles',
   width: number,
-  height: number
+  height: number,
 ): Promise<ApiResult<MoleculeResult>> {
   const cacheKey = `${kind}:${query}:${width}x${height}`;
   const hit = moleculeCache.get(cacheKey);
@@ -185,7 +188,7 @@ async function fetchMolecule(
 export async function describeMolecule(
   query: string,
   kind: 'name' | 'smiles' | 'auto',
-  options: MoleculeOptions = {}
+  options: MoleculeOptions = {},
 ): Promise<ApiResult<MoleculeResult>> {
   const { width = 320, height = 240, engine = storedEngine() } = options;
 
@@ -249,7 +252,7 @@ export interface PredictResult {
 
 export async function predict(
   model: PredictModel,
-  payload: PredictPayload
+  payload: PredictPayload,
 ): Promise<ApiResult<PredictResult>> {
   let response: Response;
   try {
@@ -267,7 +270,10 @@ export async function predict(
   try {
     body = await response.json();
   } catch {
-    return { ok: false, error: { code: 'network', message: 'The model service returned an unreadable reply.' } };
+    return {
+      ok: false,
+      error: { code: 'network', message: 'The model service returned an unreadable reply.' },
+    };
   }
 
   if (!body.success) {

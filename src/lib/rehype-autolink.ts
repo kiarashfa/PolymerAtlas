@@ -41,7 +41,7 @@ const boundaryRe = (terms: string[], flags: string, boundary: string) =>
           .sort((a, b) => b.length - a.length)
           .map(escapeRe)
           .join('|')})(?![${boundary}])`,
-        flags
+        flags,
       )
     : null;
 
@@ -65,7 +65,7 @@ function buildDictionary(root: string, base: string): Dictionary {
       ambiguous.add(`${caseSensitive ? 'exact' : 'loose'}:${key}`);
       map.delete(key);
       console.warn(
-        `[autolink] term "${t}" claimed by both "${existing.id}" and "${target.id}" — dropped as ambiguous`
+        `[autolink] term "${t}" claimed by both "${existing.id}" and "${target.id}" — dropped as ambiguous`,
       );
       return;
     }
@@ -74,7 +74,7 @@ function buildDictionary(root: string, base: string): Dictionary {
 
   for (const id of contentIds(join(root, 'src/content/polymerData'), '.json')) {
     const data = JSON.parse(
-      readFileSync(join(root, 'src/content/polymerData', `${id}.json`), 'utf-8')
+      readFileSync(join(root, 'src/content/polymerData', `${id}.json`), 'utf-8'),
     );
     const target: Target = { id, path: `${base}/polymers/${id}/` };
     claim(bareName(splitTitle(data.name).title), target);
@@ -85,7 +85,7 @@ function buildDictionary(root: string, base: string): Dictionary {
 
   for (const id of contentIds(join(root, 'src/content/conceptData'), '.json')) {
     const data = JSON.parse(
-      readFileSync(join(root, 'src/content/conceptData', `${id}.json`), 'utf-8')
+      readFileSync(join(root, 'src/content/conceptData', `${id}.json`), 'utf-8'),
     );
     const target: Target = { id, path: `${base}/concepts/${id}/` };
     const title = bareName(splitTitle(data.name).title);
@@ -119,7 +119,7 @@ function buildDictionary(root: string, base: string): Dictionary {
 
   for (const id of contentIds(join(root, 'src/content/personData'), '.json')) {
     const data = JSON.parse(
-      readFileSync(join(root, 'src/content/personData', `${id}.json`), 'utf-8')
+      readFileSync(join(root, 'src/content/personData', `${id}.json`), 'utf-8'),
     );
     const target: Target = { id, path: `${base}/people/${id}/` };
     for (const person of data.people ?? []) {
@@ -132,7 +132,7 @@ function buildDictionary(root: string, base: string): Dictionary {
 
   for (const id of contentIds(join(root, 'src/content/familyData'), '.json')) {
     const data = JSON.parse(
-      readFileSync(join(root, 'src/content/familyData', `${id}.json`), 'utf-8')
+      readFileSync(join(root, 'src/content/familyData', `${id}.json`), 'utf-8'),
     );
     const target: Target = { id, path: `${base}/families/${id}/` };
     claimSoft(bareName(splitTitle(data.name).title), target);
@@ -187,7 +187,7 @@ function linkify(
   text: string,
   dict: Dictionary,
   selfId: string,
-  linked: Set<string>
+  linked: Set<string>,
 ): HastNode[] | null {
   if (FORMULA_RE.test(text)) return null;
   const nodes: HastNode[] = [];
@@ -215,7 +215,7 @@ function walk(
   excluded: boolean,
   dict: Dictionary,
   selfId: string,
-  linked: Set<string>
+  linked: Set<string>,
 ): void {
   if (!node.children) return;
   for (let i = 0; i < node.children.length; i++) {

@@ -62,49 +62,53 @@ const description =
 <Base title={title} description={description}>
   <article class={`era-c-${currentEra}`} data-pagefind-body data-pagefind-filter="type:concept">
     <nav class="era-strip" aria-label="Eras" data-pagefind-ignore>
-      {
-        eras.map((era, i) => (
-          <a
-            class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
-            href={href(`/timeline/#era-${i}`)}
-            title={era.name}
-          >
-            <span class="era-strip-label">{eraShortName(era.name)}</span>
-          </a>
-        ))
-      }
+      {eras.map((era, i) => (
+        <a
+          class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
+          href={href(`/timeline/#era-${i}`)}
+          title={era.name}
+        >
+          <span class="era-strip-label">{eraShortName(era.name)}</span>
+        </a>
+      ))}
     </nav>
 
     <header class="hero">
       <p class="hero-eyebrow" data-pagefind-filter={`era:${eraShortName(data.era)}`}>
         {data.era}
       </p>
-      <div class="hero-year" data-pagefind-meta="year">{data.year_of_origin}</div>
-      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>{title}</h1>
-      {subtitle && <p class="hero-subtitle" data-pagefind-meta="subtitle">{subtitle}</p>}
+      <div class="hero-year" data-pagefind-meta="year">
+        {data.year_of_origin}
+      </div>
+      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="hero-subtitle" data-pagefind-meta="subtitle">
+          {subtitle}
+        </p>
+      )}
       <p class="hero-meta">
         <span class="chip">concept</span>
-        {
-          narrative.data.key_figures.length > 0 && (
-            <>
-              <span class="sep">·</span>
-              <span>
-                {narrative.data.key_figures.map((fig, i) => (
-                  <>
-                    {i > 0 && ', '}
-                    {personPage.has(fig) ? (
-                      <a class="figure-link" href={personPage.get(fig)}>
-                        {fig}
-                      </a>
-                    ) : (
-                      fig
-                    )}
-                  </>
-                ))}
-              </span>
-            </>
-          )
-        }
+        {narrative.data.key_figures.length > 0 && (
+          <>
+            <span class="sep">·</span>
+            <span>
+              {narrative.data.key_figures.map((fig, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {personPage.has(fig) ? (
+                    <a class="figure-link" href={personPage.get(fig)}>
+                      {fig}
+                    </a>
+                  ) : (
+                    fig
+                  )}
+                </>
+              ))}
+            </span>
+          </>
+        )}
       </p>
       <div class="hero-ornament" aria-hidden="true"></div>
     </header>
@@ -113,17 +117,17 @@ const description =
       <nav class="rail" aria-label="Sections" data-pagefind-ignore>
         <ul class="rail-list">
           <li>
-            <a href="#narrative"><span class="rail-num">00</span> The Story</a>
+            <a href="#narrative">
+              <span class="rail-num">00</span> The Story
+            </a>
           </li>
-          {
-            CONCEPT_SECTIONS.map((s) => (
-              <li>
-                <a href={`#${s.id}`}>
-                  <span class="rail-num">{s.num}</span> {s.title}
-                </a>
-              </li>
-            ))
-          }
+          {CONCEPT_SECTIONS.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>
+                <span class="rail-num">{s.num}</span> {s.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -138,46 +142,44 @@ const description =
           </Section>
 
           <Section {...sec.equations}>
-            {
-              equations.length ? (
-                <div class="eq-list">
-                  {equations.map((eq) => (
-                    <figure class="eq-item">
-                      <figcaption class="eq-name">
-                        {eq.name}
-                        {eq.source && numberFor.has(eq.source) && (
-                          <a
-                            class="cite"
-                            href={`#ref-${numberFor.get(eq.source)}`}
-                            aria-label={`Reference ${numberFor.get(eq.source)}`}
-                          >
-                            <sup>[{numberFor.get(eq.source)}]</sup>
-                          </a>
-                        )}
-                      </figcaption>
-                      <div class="eq-math" set:html={eq.html} />
-                      {eq.variablesRendered.length > 0 && (
-                        <dl class="eq-vars">
-                          {eq.variablesRendered.map((v) => (
-                            <div class="eq-var">
-                              <dt class="eq-var-symbol" set:html={v.symbolHtml} />
-                              <dd class="eq-var-meaning">
-                                {v.meaning}
-                                {v.unit && <span class="eq-var-unit"> [{v.unit}]</span>}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
+            {equations.length ? (
+              <div class="eq-list">
+                {equations.map((eq) => (
+                  <figure class="eq-item">
+                    <figcaption class="eq-name">
+                      {eq.name}
+                      {eq.source && numberFor.has(eq.source) && (
+                        <a
+                          class="cite"
+                          href={`#ref-${numberFor.get(eq.source)}`}
+                          aria-label={`Reference ${numberFor.get(eq.source)}`}
+                        >
+                          <sup>[{numberFor.get(eq.source)}]</sup>
+                        </a>
                       )}
-                    </figure>
-                  ))}
-                </div>
-              ) : (
-                <p class="none">
-                  No governing equations recorded. This concept is treated qualitatively.
-                </p>
-              )
-            }
+                    </figcaption>
+                    <div class="eq-math" set:html={eq.html} />
+                    {eq.variablesRendered.length > 0 && (
+                      <dl class="eq-vars">
+                        {eq.variablesRendered.map((v) => (
+                          <div class="eq-var">
+                            <dt class="eq-var-symbol" set:html={v.symbolHtml} />
+                            <dd class="eq-var-meaning">
+                              {v.meaning}
+                              {v.unit && <span class="eq-var-unit"> [{v.unit}]</span>}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <p class="none">
+                No governing equations recorded. This concept is treated qualitatively.
+              </p>
+            )}
           </Section>
 
           <Section {...sec.history}>
@@ -185,32 +187,28 @@ const description =
               <FactRow label="Year of origin">{data.year_of_origin}</FactRow>
               <FactRow label="Era">{data.era}</FactRow>
               <FactRow label="Key figures">
-                {
-                  data.key_figures.length ? (
-                    data.key_figures.map((fig, i) => (
-                      <>
-                        {i > 0 && <span class="sep"> · </span>}
-                        {personPage.has(fig) ? (
-                          <a class="figure-link" href={personPage.get(fig)}>
-                            {fig}
-                          </a>
-                        ) : (
-                          fig
-                        )}
-                      </>
-                    ))
-                  ) : (
-                    <span class="none">—</span>
-                  )
-                }
+                {data.key_figures.length ? (
+                  data.key_figures.map((fig, i) => (
+                    <>
+                      {i > 0 && <span class="sep"> · </span>}
+                      {personPage.has(fig) ? (
+                        <a class="figure-link" href={personPage.get(fig)}>
+                          {fig}
+                        </a>
+                      ) : (
+                        fig
+                      )}
+                    </>
+                  ))
+                ) : (
+                  <span class="none">—</span>
+                )}
               </FactRow>
-              {
-                data.historical_events_referenced.length > 0 && (
-                  <FactRow label="Events referenced">
-                    {data.historical_events_referenced.join(' · ')}
-                  </FactRow>
-                )
-              }
+              {data.historical_events_referenced.length > 0 && (
+                <FactRow label="Events referenced">
+                  {data.historical_events_referenced.join(' · ')}
+                </FactRow>
+              )}
             </dl>
           </Section>
 

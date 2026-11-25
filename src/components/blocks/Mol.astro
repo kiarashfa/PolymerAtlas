@@ -31,5 +31,8 @@ const { name, smiles, title } = Astro.props;
   aria-expanded="false"
   title={`Show the structure of ${title ?? name}`}
 >
-  <span class="mol-text">{name}</span><span class="mol-mark" aria-hidden="true">⬡</span>
+  <span class="mol-text">{name}</span>
+  <span class="mol-mark" aria-hidden="true">
+    ⬡
+  </span>
 </button>

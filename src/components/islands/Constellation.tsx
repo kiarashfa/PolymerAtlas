@@ -94,7 +94,7 @@ function buildLayout(records: CatalogueRecord[]): Layout {
   const ordered = [...groups.entries()].sort(
     (a, b) =>
       Math.min(...a[1].map((r) => r.year)) - Math.min(...b[1].map((r) => r.year)) ||
-      a[0].localeCompare(b[0])
+      a[0].localeCompare(b[0]),
   );
   let top = WORLD_TOP;
   const lanes: Lane[] = [];
@@ -327,9 +327,9 @@ export default function Constellation({
     const k = Math.min(
       Math.max(
         Math.min(vp.clientWidth / (rect.x1 - rect.x0), vp.clientHeight / (rect.y1 - rect.y0)),
-        0.02
+        0.02,
       ),
-      MAX_K
+      MAX_K,
     );
     fit.current = { k, rect, cam: { x: 0, y: 0, k } };
     fit.current.cam = clampCam({ x: rect.x0, y: rect.y0, k });
@@ -536,9 +536,9 @@ export default function Constellation({
     const k = Math.min(
       Math.max(
         Math.min(vp.clientWidth / (x1 - x0), vp.clientHeight / (y1 - y0)) * 0.92,
-        fit.current?.k ?? 0.02
+        fit.current?.k ?? 0.02,
       ),
-      MAX_K
+      MAX_K,
     );
     flyTo({
       k,
@@ -557,7 +557,7 @@ export default function Constellation({
         detail: `${e.year_start}–${e.year_end} · ${records?.filter((r) => r.era.index === i).length ?? 0} entries`,
         eraIndex: i,
       })),
-    [eras, records]
+    [eras, records],
   );
 
   const familyOptions: Option[] = useMemo(
@@ -568,7 +568,7 @@ export default function Constellation({
         detail: `${l.nodes.length} ${l.nodes.length === 1 ? 'entry' : 'entries'} · from ${l.nodes[0].year}`,
         eraIndex: l.eraIndex,
       })),
-    [layout]
+    [layout],
   );
 
   // ---------------------------------------------------------------- render --
@@ -622,7 +622,7 @@ export default function Constellation({
                   x: c.x + (vp.clientWidth / c.k - vp.clientWidth / k) / 2,
                   y: c.y + (vp.clientHeight / c.k - vp.clientHeight / k) / 2,
                 },
-                350
+                350,
               );
             }}
           >
@@ -644,7 +644,7 @@ export default function Constellation({
                   x: c.x + (vp.clientWidth / c.k - vp.clientWidth / k) / 2,
                   y: c.y + (vp.clientHeight / c.k - vp.clientHeight / k) / 2,
                 },
-                350
+                350,
               );
             }}
           >

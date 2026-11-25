@@ -24,7 +24,7 @@ export const GET: APIRoute = () =>
         ],
       },
       null,
-      2
+      2,
     ),
-    { headers: { 'Content-Type': 'application/manifest+json; charset=utf-8' } }
+    { headers: { 'Content-Type': 'application/manifest+json; charset=utf-8' } },
   );

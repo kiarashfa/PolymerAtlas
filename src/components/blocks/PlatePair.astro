@@ -20,5 +20,7 @@ const { label } = Astro.props;
 
 <div class="plate-pair">
   {label && <p class="plate-label">{label}</p>}
-  <div class="plate-pair-grid"><slot /></div>
+  <div class="plate-pair-grid">
+    <slot />
+  </div>
 </div>

@@ -30,37 +30,30 @@ const forms = [
 <div class="fact">
   <dt class="fact-label">Formula</dt>
   <dd class="fact-value">
-    {
-      forms.length === 0 ? (
-        <span class="none">{note ?? 'no single repeat unit'}</span>
-      ) : (
-        <span class="formula" data-formula>
-          {forms.map((f, i) => (
-            <span
-              class="formula-text"
-              data-form={f.key}
-              hidden={i !== 0}
-              set:html={f.html}
-            />
-          ))}
-          {forms.length > 1 && (
-            <span class="struct-pair" role="group" aria-label="formula notation">
-              {forms.map((f, i) => (
-                <button
-                  type="button"
-                  class:list={['struct-btn', { 'is-active': i === 0 }]}
-                  data-formula-btn={f.key}
-                  aria-pressed={i === 0 ? 'true' : 'false'}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </span>
-          )}
-          {note && <span class="formula-note">{note}</span>}
-        </span>
-      )
-    }
+    {forms.length === 0 ? (
+      <span class="none">{note ?? 'no single repeat unit'}</span>
+    ) : (
+      <span class="formula" data-formula>
+        {forms.map((f, i) => (
+          <span class="formula-text" data-form={f.key} hidden={i !== 0} set:html={f.html} />
+        ))}
+        {forms.length > 1 && (
+          <span class="struct-pair" role="group" aria-label="formula notation">
+            {forms.map((f, i) => (
+              <button
+                type="button"
+                class:list={['struct-btn', { 'is-active': i === 0 }]}
+                data-formula-btn={f.key}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {f.label}
+              </button>
+            ))}
+          </span>
+        )}
+        {note && <span class="formula-note">{note}</span>}
+      </span>
+    )}
   </dd>
 </div>
 

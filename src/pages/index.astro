@@ -31,24 +31,28 @@ const description =
     <section class="home-hero">
       <div class="home-intro">
         <p class="home-eyebrow u-caps">An encyclopedia with a memory</p>
-        <h1 class="home-title">Atlas <em>of</em> Polymers</h1>
+        <h1 class="home-title">
+          Atlas <em>of</em> Polymers
+        </h1>
         <p class="home-sub">
           A history-narrated encyclopedia of the polymers that made the modern world. Every mark on
           the dial is an entry, set in its own era; point to one to read it.
         </p>
         <div class="home-actions">
-          <a class="btn btn--foil" href={href('/catalogue/')}>Open the catalogue</a>
-          <a class="btn" href={href('/constellation/')}>Explore the constellation</a>
+          <a class="btn btn--foil" href={href('/catalogue/')}>
+            Open the catalogue
+          </a>
+          <a class="btn" href={href('/constellation/')}>
+            Explore the constellation
+          </a>
         </div>
         <div class="home-stats">
-          {
-            stats.map((s) => (
-              <a class="home-stat" href={s.href}>
-                <span class="home-stat-n">{s.n}</span>
-                <span class="home-stat-label">{s.label}</span>
-              </a>
-            ))
-          }
+          {stats.map((s) => (
+            <a class="home-stat" href={s.href}>
+              <span class="home-stat-n">{s.n}</span>
+              <span class="home-stat-label">{s.label}</span>
+            </a>
+          ))}
         </div>
       </div>
       <Astrolabe />

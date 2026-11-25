@@ -46,26 +46,32 @@ const description =
 <Base title={title} description={description}>
   <article class={`era-c-${currentEra}`} data-pagefind-body data-pagefind-filter="type:polymer">
     <nav class="era-strip" aria-label="Eras" data-pagefind-ignore>
-      {
-        eras.map((era, i) => (
-          <a
-            class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
-            href={href(`/timeline/#era-${i}`)}
-            title={era.name}
-          >
-            <span class="era-strip-label">{eraShortName(era.name)}</span>
-          </a>
-        ))
-      }
+      {eras.map((era, i) => (
+        <a
+          class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
+          href={href(`/timeline/#era-${i}`)}
+          title={era.name}
+        >
+          <span class="era-strip-label">{eraShortName(era.name)}</span>
+        </a>
+      ))}
     </nav>
 
     <header class="hero">
       <p class="hero-eyebrow" data-pagefind-filter={`era:${eraShortName(data.era)}`}>
         {data.era}
       </p>
-      <div class="hero-year" data-pagefind-meta="year">{data.year_of_origin}</div>
-      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>{title}</h1>
-      {subtitle && <p class="hero-subtitle" data-pagefind-meta="subtitle">{subtitle}</p>}
+      <div class="hero-year" data-pagefind-meta="year">
+        {data.year_of_origin}
+      </div>
+      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="hero-subtitle" data-pagefind-meta="subtitle">
+          {subtitle}
+        </p>
+      )}
       <p class="hero-meta">
         {showTagline && (
           <>
@@ -103,17 +109,17 @@ const description =
       <nav class="rail" aria-label="Sections" data-pagefind-ignore>
         <ul class="rail-list">
           <li>
-            <a href="#narrative"><span class="rail-num">00</span> The Story</a>
+            <a href="#narrative">
+              <span class="rail-num">00</span> The Story
+            </a>
           </li>
-          {
-            SECTIONS.map((s) => (
-              <li>
-                <a href={`#${s.id}`}>
-                  <span class="rail-num">{s.num}</span> {s.title}
-                </a>
-              </li>
-            ))
-          }
+          {SECTIONS.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>
+                <span class="rail-num">{s.num}</span> {s.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 

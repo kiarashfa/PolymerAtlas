@@ -40,7 +40,9 @@ const description =
       </select>
       <select id="cat-era" aria-label="Era">
         <option value="all">Any era</option>
-        {eras.map((era, i) => <option value={String(i)}>{eraShortName(era.name)}</option>)}
+        {eras.map((era, i) => (
+          <option value={String(i)}>{eraShortName(era.name)}</option>
+        ))}
       </select>
       <select id="cat-sort" aria-label="Sort">
         <option value="year">Year, oldest first</option>
@@ -49,46 +51,46 @@ const description =
         <option value="family">Chemical family</option>
         <option value="era">Era order</option>
       </select>
-      <span class="cat-count" id="cat-count">{total} of {total} entries</span>
+      <span class="cat-count" id="cat-count">
+        {total} of {total} entries
+      </span>
     </div>
 
     <div class="cat-rows" data-catalogue>
-      {
-        rows.map((row) => {
-          const eraI = eraIndex(row.era);
-          const shared = {
-            class: `cat-row era-c-${eraI}${row.concept ? ' cat-row--concept' : ''}`,
-            'data-title': row.title.toLowerCase(),
-            'data-year': String(row.year),
-            'data-era': String(eraI),
-            'data-type': row.concept ? 'concept' : 'polymer',
-            'data-family': (row.families[0] ?? '~').toLowerCase(),
-            'data-haystack': haystack(row),
-          };
-          return (
-            <a {...shared} href={row.path}>
-              <span class="cat-row-year">
-                <b>{row.year}</b>
-                <span class="type-badge">{row.concept ? 'concept' : 'polymer'}</span>
+      {rows.map((row) => {
+        const eraI = eraIndex(row.era);
+        const shared = {
+          class: `cat-row era-c-${eraI}${row.concept ? ' cat-row--concept' : ''}`,
+          'data-title': row.title.toLowerCase(),
+          'data-year': String(row.year),
+          'data-era': String(eraI),
+          'data-type': row.concept ? 'concept' : 'polymer',
+          'data-family': (row.families[0] ?? '~').toLowerCase(),
+          'data-haystack': haystack(row),
+        };
+        return (
+          <a {...shared} href={row.path}>
+            <span class="cat-row-year">
+              <b>{row.year}</b>
+              <span class="type-badge">{row.concept ? 'concept' : 'polymer'}</span>
+            </span>
+            <span class="cat-row-main">
+              <span class="cat-row-title" transition:name={`ed-${row.id}`}>
+                {row.title}
               </span>
-              <span class="cat-row-main">
-                <span class="cat-row-title" transition:name={`ed-${row.id}`}>
-                  {row.title}
-                </span>
-                {row.subtitle && <span class="cat-row-sub">{row.subtitle}</span>}
+              {row.subtitle && <span class="cat-row-sub">{row.subtitle}</span>}
+            </span>
+            <span class="cat-row-meta">
+              <span class="cat-row-era">{eraShortName(row.era)}</span>
+              <span>
+                {row.families.map((f) => (
+                  <span class="chip chip--family">{f}</span>
+                ))}
               </span>
-              <span class="cat-row-meta">
-                <span class="cat-row-era">{eraShortName(row.era)}</span>
-                <span>
-                  {row.families.map((f) => (
-                    <span class="chip chip--family">{f}</span>
-                  ))}
-                </span>
-              </span>
-            </a>
-          );
-        })
-      }
+            </span>
+          </a>
+        );
+      })}
     </div>
   </main>
 </Base>

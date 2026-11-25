@@ -22,14 +22,13 @@ const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ESCAPE[c]);
 //   2. a lone index letter after a closing bracket -- )n, ]x, )y.
 // A digit that opens a token is left alone, so locants such as the "1,4" in
 // a cis-1,4 label are never lowered.
-const SUBSCRIPT =
-  /(?<=[A-Za-z)\]])(\d+(?:\s*[-–]\s*[a-z])?)|(?<=[)\]])([nmxyzp])(?![A-Za-z0-9])/g;
+const SUBSCRIPT = /(?<=[A-Za-z)\]])(\d+(?:\s*[-–]\s*[a-z])?)|(?<=[)\]])([nmxyzp])(?![A-Za-z0-9])/g;
 
 /** ASCII formula -> HTML with real subscripts. Input is escaped first, so
  *  this is safe to hand to `set:html`. */
 export function formulaHtml(formula: string): string {
   return escapeHtml(formula).replace(SUBSCRIPT, (_m, digits, index) =>
-    digits ? `<sub>${digits}</sub>` : `<sub>${index}</sub>`
+    digits ? `<sub>${digits}</sub>` : `<sub>${index}</sub>`,
   );
 }
 

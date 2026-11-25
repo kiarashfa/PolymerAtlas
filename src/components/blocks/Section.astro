@@ -13,12 +13,18 @@ const { num, id, title } = Astro.props;
 <section class="ed-section" id={id} data-spy>
   <h2 class="ed-head">
     <button class="ed-toggle" type="button" aria-expanded="true" aria-controls={`${id}-body`}>
-      <span class="ed-num" aria-hidden="true">{num}</span>
+      <span class="ed-num" aria-hidden="true">
+        {num}
+      </span>
       <span class="ed-title">{title}</span>
-      <span class="ed-caret" aria-hidden="true">▾</span>
+      <span class="ed-caret" aria-hidden="true">
+        ▾
+      </span>
     </button>
   </h2>
   <div class="ed-body" id={`${id}-body`}>
-    <div class="ed-inner"><slot /></div>
+    <div class="ed-inner">
+      <slot />
+    </div>
   </div>
 </section>

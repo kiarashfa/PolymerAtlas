@@ -75,7 +75,7 @@ export async function loadPolymers(): Promise<PolymerEntry[]> {
     })
     .sort(
       (a, b) =>
-        a.data.year_of_origin - b.data.year_of_origin || a.data.name.localeCompare(b.data.name)
+        a.data.year_of_origin - b.data.year_of_origin || a.data.name.localeCompare(b.data.name),
     );
   return polymerCache;
 }
@@ -107,7 +107,7 @@ export async function loadConcepts(): Promise<ConceptEntry[]> {
     })
     .sort(
       (a, b) =>
-        a.data.year_of_origin - b.data.year_of_origin || a.data.name.localeCompare(b.data.name)
+        a.data.year_of_origin - b.data.year_of_origin || a.data.name.localeCompare(b.data.name),
     );
   return conceptCache;
 }
@@ -138,7 +138,7 @@ export async function loadPeople(): Promise<PersonEntry[]> {
     })
     .sort(
       (a, b) =>
-        a.data.year_of_origin - b.data.year_of_origin || a.data.name.localeCompare(b.data.name)
+        a.data.year_of_origin - b.data.year_of_origin || a.data.name.localeCompare(b.data.name),
     );
   return personCache;
 }
@@ -246,7 +246,7 @@ export async function familyMembers(fam: FamilyData): Promise<BrowseRow[]> {
             : e.data.polymerization_mechanism;
         return fam.membership.tags.some((t) => tags.includes(t));
       })
-      .map((e) => e.data.id)
+      .map((e) => e.data.id),
   );
   const byEra = await browseRowsByEra();
   return byEra.flatMap((g) => g.rows).filter((r) => memberIds.has(r.id));
@@ -259,7 +259,7 @@ export async function entriesFeaturing(names: string[]): Promise<BrowseRow[]> {
   const featured = new Set(
     [...polymers.map((e) => e.narrative), ...concepts.map((c) => c.narrative)]
       .filter((n) => n.data.key_figures.some((f) => names.includes(f)))
-      .map((n) => n.data.id)
+      .map((n) => n.data.id),
   );
   const byEra = await browseRowsByEra();
   return byEra.flatMap((g) => g.rows).filter((r) => featured.has(r.id));
@@ -409,8 +409,7 @@ interface RatedValue {
 }
 
 export function describeRated(label: string, rv: RatedValue): PropDisplay {
-  const showValue =
-    (rv.status === 'verified' || rv.status === 'estimated') && rv.value !== null;
+  const showValue = (rv.status === 'verified' || rv.status === 'estimated') && rv.value !== null;
   return {
     label,
     value: showValue ? rv.value : null,

@@ -95,7 +95,7 @@ code {
   text-decoration: none;
   font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
   font-variant-caps: small-caps;
   white-space: nowrap;
 }
@@ -119,7 +119,9 @@ code {
   font-size: 0.95rem;
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 .site-nav a:hover,
 .site-nav a[aria-current='page'] {
@@ -158,7 +160,9 @@ code {
   border-radius: 999px;
   color: var(--ink-soft);
   cursor: pointer;
-  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+  transition:
+    color 0.25s var(--ease),
+    background 0.25s var(--ease);
 }
 .head-icon-btn:hover {
   color: var(--foil);
@@ -188,7 +192,9 @@ code {
   transform: translateY(-10px) scale(0.98);
   transform-origin: top right;
   pointer-events: none;
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 .head-menu.is-open .head-menu-panel {
   opacity: 1;
@@ -229,7 +235,9 @@ code {
 .menu-stagger {
   opacity: 0;
   transform: translateY(-7px);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 .head-menu.is-open .menu-stagger {
   opacity: 1;
@@ -255,7 +263,9 @@ code {
   padding: 0.3rem 0.55rem;
   color: var(--ink);
   cursor: pointer;
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease),
     background 0.2s var(--ease);
 }
 .menu-option:hover {
@@ -299,7 +309,9 @@ code {
   font-size: 0.85rem;
   opacity: 0;
   transform: scale(0.4) rotate(-90deg);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 .menu-option.is-active .menu-option-mark {
   opacity: 1;
@@ -319,7 +331,9 @@ code {
   border-radius: var(--radius-small);
   padding: 0.3rem 0.55rem;
   color: var(--ink);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease),
     background 0.2s var(--ease);
 }
 .menu-link:hover {
@@ -335,7 +349,9 @@ code {
   border-radius: 999px;
   font-size: 0.78rem;
   color: var(--ink-muted);
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 .menu-link:hover .menu-link-glyph {
   color: var(--foil);
@@ -354,7 +370,9 @@ code {
   margin-left: auto;
   color: var(--rule-strong);
   font-size: 0.9rem;
-  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition:
+    color 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
 .menu-link:hover .menu-link-arrow {
   color: var(--foil);
@@ -382,7 +400,9 @@ code {
   border-radius: 999px;
   padding: 0.26rem 0.55rem;
   cursor: pointer;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
     background 0.25s var(--ease);
 }
 .menu-pair-btn:hover {
@@ -436,7 +456,9 @@ code {
   border: 1px solid color-mix(in srgb, var(--foil) 70%, var(--rule));
   background: var(--wash);
   color: var(--foil);
-  transition: transform 0.35s var(--ease), border-color 0.25s var(--ease);
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.25s var(--ease);
 }
 .flip:hover .flip-well {
   border-color: var(--foil);
@@ -587,7 +609,9 @@ code {
   opacity: 0.22;
   text-decoration: none;
   position: relative;
-  transition: opacity 0.3s var(--ease), min-height 0.3s var(--ease);
+  transition:
+    opacity 0.3s var(--ease),
+    min-height 0.3s var(--ease);
 }
 .era-strip a:hover {
   opacity: 0.75;
@@ -759,7 +783,9 @@ code {
   color: var(--ink-muted);
   border-left: 2px solid transparent;
   border-radius: 0 var(--radius-small) var(--radius-small) 0;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
     background 0.25s var(--ease);
 }
 .rail-list a:hover {
@@ -799,7 +825,9 @@ code {
   text-decoration-color: color-mix(in srgb, var(--era-color) 45%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  transition: text-decoration-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition:
+    text-decoration-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 }
 .narrative a.autolink:hover {
   color: var(--era-color);
@@ -937,7 +965,9 @@ code {
   margin-top: 0.7rem;
   box-shadow: 0 1px 2px var(--shadow);
   scroll-margin-top: 4.6rem;
-  transition: box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+  transition:
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
 }
 .ed-section:hover {
   border-color: color-mix(in srgb, var(--era-color) 30%, var(--rule));
@@ -1366,7 +1396,9 @@ a.figure-link:hover {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: var(--space-2) var(--space-3);
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease),
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
 }
 .chrono-link:hover {
@@ -1475,7 +1507,9 @@ a.figure-link:hover {
   border-radius: var(--radius);
   padding: 0.75rem var(--space-3);
   text-decoration: none;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease),
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
 }
 a.cat-row:hover {
@@ -1703,7 +1737,9 @@ a.cat-row:hover {
   border-radius: var(--radius-small);
   padding: 0.5rem var(--space-2);
   text-decoration: none;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease),
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
 }
 a.tl-card:hover {
@@ -1780,7 +1816,9 @@ a.tl-card:hover {
   border-radius: var(--radius-small);
   padding: 0.42rem 0.85rem;
   cursor: pointer;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition:
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
 }
 .chart-select-trigger:hover,
 .chart-select.is-open .chart-select-trigger {
@@ -1838,7 +1876,9 @@ a.tl-card:hover {
   transform: translateY(-8px) scale(0.97);
   transform-origin: top left;
   pointer-events: none;
-  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.28s var(--ease);
 }
 .chart-select.is-open .chart-menu {
   opacity: 1;
@@ -1861,7 +1901,9 @@ a.tl-card:hover {
   cursor: pointer;
   opacity: 0;
   transform: translateY(-7px);
-  transition: opacity 0.32s var(--ease), transform 0.32s var(--ease),
+  transition:
+    opacity 0.32s var(--ease),
+    transform 0.32s var(--ease),
     background 0.15s var(--ease);
 }
 .chart-select.is-open .chart-menu-item {
@@ -1893,7 +1935,9 @@ a.tl-card:hover {
   border-radius: var(--radius-small);
   padding: 0.4rem 0.7rem;
   cursor: pointer;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 }
 .chart-reset:hover {
   border-color: var(--foil);
@@ -1919,7 +1963,9 @@ a.tl-card:hover {
   border: none;
   padding: 0.42rem 0.7rem;
   cursor: pointer;
-  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
 }
 .chart-zoom button + button {
   border-left: 1px solid var(--rule-strong);
@@ -2011,7 +2057,9 @@ a.tl-card:hover {
   width: 0;
   height: 0;
   text-decoration: none;
-  transition: opacity 0.4s var(--ease), filter 0.4s var(--ease);
+  transition:
+    opacity 0.4s var(--ease),
+    filter 0.4s var(--ease);
 }
 .chart-node.is-dim {
   opacity: 0.1;
@@ -2396,7 +2444,9 @@ a.tl-card:hover {
   border-radius: var(--radius-small);
   padding: var(--space-2);
   text-decoration: none;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease),
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
 }
 .related-card:hover {
@@ -2589,7 +2639,9 @@ a.tl-card:hover {
   border-radius: 999px;
   padding: 0.24rem 0.75rem;
   cursor: pointer;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
     background 0.25s var(--ease);
 }
 .struct-btn:hover {
@@ -2917,7 +2969,9 @@ a.tl-card:hover {
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-small);
   padding: 0.55rem 0.7rem;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition:
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
 }
 .tool-input:focus {
   outline: none;
@@ -2935,7 +2989,9 @@ a.tl-card:hover {
   border-radius: 999px;
   padding: 0.5rem 1.4rem;
   cursor: pointer;
-  transition: opacity 0.25s var(--ease), transform 0.15s var(--ease);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.15s var(--ease);
 }
 .tool-submit:hover:not(:disabled) {
   opacity: 0.86;
@@ -2996,7 +3052,9 @@ a.tl-card:hover {
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
   cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 .tool-chip:hover {
   color: var(--foil);
@@ -3119,7 +3177,9 @@ a.tl-card:hover {
   margin-bottom: -1px;
   color: var(--ink-muted);
   cursor: pointer;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 .model-tab:hover {
   color: var(--ink-soft);
@@ -3381,7 +3441,9 @@ a.tl-card:hover {
   border: 1px solid var(--rule);
   border-radius: 999px;
   padding: 0.24rem 0.85rem;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
     background 0.2s var(--ease);
 }
 .support-link:hover {
@@ -3423,8 +3485,11 @@ a.tl-card:hover {
   color: var(--ink-soft);
   background: transparent;
   cursor: pointer;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
-    background 0.25s var(--ease), transform 0.25s var(--ease);
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
 .btn:hover {
   border-color: var(--foil);
@@ -3571,7 +3636,9 @@ a.tl-card:hover {
   stroke-width: 7;
   stroke-linecap: round;
   opacity: 0.85;
-  transition: opacity 0.25s var(--ease), stroke-width 0.25s var(--ease);
+  transition:
+    opacity 0.25s var(--ease),
+    stroke-width 0.25s var(--ease);
 }
 .dial-era:hover .dial-era-arc,
 .dial-era:focus-visible .dial-era-arc {
@@ -3619,7 +3686,9 @@ a.tl-card:hover {
   stroke-width: 2.4;
   stroke-linecap: round;
   opacity: 0.72;
-  transition: opacity 0.2s var(--ease), stroke-width 0.2s var(--ease);
+  transition:
+    opacity 0.2s var(--ease),
+    stroke-width 0.2s var(--ease);
 }
 .dial-tick--concept {
   fill: var(--era-color);
@@ -3642,7 +3711,9 @@ a.tl-card:hover {
   transform: rotate(var(--turn, 0deg));
   transform-box: view-box;
   transform-origin: 400px 400px;
-  transition: transform 0.75s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.5s var(--ease);
+  transition:
+    transform 0.75s cubic-bezier(0.3, 0.1, 0.2, 1),
+    opacity 0.5s var(--ease);
 }
 .dial-rule.no-anim {
   transition: opacity 0.5s var(--ease);
@@ -3907,7 +3978,9 @@ a.tl-card:hover {
 }
 .home-list-arrow {
   color: var(--rule-strong);
-  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition:
+    color 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
 .home-list a:hover .home-list-name,
 .home-list a:hover .home-list-arrow {
@@ -4024,7 +4097,9 @@ a.tl-card:hover {
   height: 0.8rem;
   border-radius: 50%;
   background: var(--series);
-  box-shadow: 0 0 0 2px var(--paper-raised), 0 0 0 3px var(--series);
+  box-shadow:
+    0 0 0 2px var(--paper-raised),
+    0 0 0 3px var(--series);
 }
 .cmp-chosen-text {
   display: flex;
@@ -4060,7 +4135,9 @@ a.tl-card:hover {
   font-size: 1.05rem;
   line-height: 1;
   cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 .cmp-remove:hover {
   color: var(--foil);
@@ -4133,7 +4210,9 @@ a.tl-card:hover {
   border-radius: 4px;
   display: grid;
   place-items: center;
-  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 .cmp-toggle.is-on .cmp-toggle-box {
   background: var(--foil);
@@ -4313,7 +4392,10 @@ a.tl-card:hover {
   border-radius: 999px;
   padding: 0.12rem 0.6rem;
   cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
 }
 .cmp-check:hover {
   border-color: var(--rule-strong);
@@ -4605,7 +4687,8 @@ a.tl-card:hover {
   border: 1px solid var(--rule-strong);
   outline: 1px solid color-mix(in srgb, var(--foil) 55%, transparent);
   outline-offset: -9px;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       ellipse at 50% 30%,
       color-mix(in srgb, var(--foil) 9%, transparent),
       transparent 62%

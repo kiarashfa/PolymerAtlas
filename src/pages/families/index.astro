@@ -29,7 +29,7 @@ const withSpans = await Promise.all(
       lastYear: members.at(-1)?.year ?? 0,
       era: members[0]?.era ?? '',
     };
-  })
+  }),
 );
 const chronological = (a: (typeof withSpans)[number], b: (typeof withSpans)[number]) =>
   a.firstYear - b.firstYear || a.title.localeCompare(b.title);
@@ -64,78 +64,72 @@ const description =
     <section class="fam-group">
       <h2 class="fam-group-title">Chemical Families</h2>
       <div class="cat-rows cat-rows--embed">
-        {
-          chemical.map((f) => (
-            <a class={`cat-row era-c-${eraIndex(f.era)}`} href={f.path}>
-              <span class="cat-row-year">
-                <b>{f.firstYear}</b>
-                <span class="type-badge">family</span>
+        {chemical.map((f) => (
+          <a class={`cat-row era-c-${eraIndex(f.era)}`} href={f.path}>
+            <span class="cat-row-year">
+              <b>{f.firstYear}</b>
+              <span class="type-badge">family</span>
+            </span>
+            <span class="cat-row-main">
+              <span class="cat-row-title">{f.title}</span>
+              {f.subtitle && <span class="cat-row-sub">{f.subtitle}</span>}
+            </span>
+            <span class="cat-row-meta">
+              <span class="cat-row-era">
+                {f.firstYear}–{f.lastYear}
               </span>
-              <span class="cat-row-main">
-                <span class="cat-row-title">{f.title}</span>
-                {f.subtitle && <span class="cat-row-sub">{f.subtitle}</span>}
-              </span>
-              <span class="cat-row-meta">
-                <span class="cat-row-era">
-                  {f.firstYear}–{f.lastYear}
-                </span>
-                <span class="chip">{f.count} members</span>
-              </span>
-            </a>
-          ))
-        }
+              <span class="chip">{f.count} members</span>
+            </span>
+          </a>
+        ))}
       </div>
     </section>
 
     <section class="fam-group">
       <h2 class="fam-group-title">Lineages of Synthesis</h2>
       <div class="cat-rows cat-rows--embed">
-        {
-          mechanisms.map((f) => (
-            <a class={`cat-row era-c-${eraIndex(f.era)}`} href={f.path}>
-              <span class="cat-row-year">
-                <b>{f.firstYear}</b>
-                <span class="type-badge">lineage</span>
+        {mechanisms.map((f) => (
+          <a class={`cat-row era-c-${eraIndex(f.era)}`} href={f.path}>
+            <span class="cat-row-year">
+              <b>{f.firstYear}</b>
+              <span class="type-badge">lineage</span>
+            </span>
+            <span class="cat-row-main">
+              <span class="cat-row-title">{f.title}</span>
+              {f.subtitle && <span class="cat-row-sub">{f.subtitle}</span>}
+            </span>
+            <span class="cat-row-meta">
+              <span class="cat-row-era">
+                {f.firstYear}–{f.lastYear}
               </span>
-              <span class="cat-row-main">
-                <span class="cat-row-title">{f.title}</span>
-                {f.subtitle && <span class="cat-row-sub">{f.subtitle}</span>}
-              </span>
-              <span class="cat-row-meta">
-                <span class="cat-row-era">
-                  {f.firstYear}–{f.lastYear}
-                </span>
-                <span class="chip">{f.count} members</span>
-              </span>
-            </a>
-          ))
-        }
+              <span class="chip">{f.count} members</span>
+            </span>
+          </a>
+        ))}
       </div>
     </section>
 
     <section class="fam-group" id="pioneers">
       <h2 class="fam-group-title">The Pioneers</h2>
       <div class="cat-rows cat-rows--embed">
-        {
-          pioneers.map((p) => (
-            <a class={`cat-row era-c-${eraIndex(p.era)}`} href={p.path}>
-              <span class="cat-row-year">
-                <b>{p.year}</b>
-                <span class="type-badge">pioneer</span>
+        {pioneers.map((p) => (
+          <a class={`cat-row era-c-${eraIndex(p.era)}`} href={p.path}>
+            <span class="cat-row-year">
+              <b>{p.year}</b>
+              <span class="type-badge">pioneer</span>
+            </span>
+            <span class="cat-row-main">
+              <span class="cat-row-title" transition:name={`ed-${p.path.split('/').at(-2)}`}>
+                {p.title}
               </span>
-              <span class="cat-row-main">
-                <span class="cat-row-title" transition:name={`ed-${p.path.split('/').at(-2)}`}>
-                  {p.title}
-                </span>
-                {p.subtitle && <span class="cat-row-sub">{p.subtitle}</span>}
-              </span>
-              <span class="cat-row-meta">
-                <span class="cat-row-era">{eraShortName(p.era)}</span>
-                <span class="chip">{p.lifespans}</span>
-              </span>
-            </a>
-          ))
-        }
+              {p.subtitle && <span class="cat-row-sub">{p.subtitle}</span>}
+            </span>
+            <span class="cat-row-meta">
+              <span class="cat-row-era">{eraShortName(p.era)}</span>
+              <span class="chip">{p.lifespans}</span>
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   </main>

@@ -94,44 +94,46 @@ const stagger = () => step++;
 
   <div class="head-menu-panel" aria-label="Reading preferences" data-menu-panel>
     <section class="menu-group" aria-label="Tools">
-      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>Tools</h2>
-      {
-        tools.map((t) => (
-          <a class="menu-link menu-stagger" style={`--i:${stagger()}`} href={t.href}>
-            <span class="menu-link-glyph" aria-hidden="true">
-              {t.glyph}
-            </span>
-            <span class="menu-option-text">
-              <span class="menu-link-name">{t.name}</span>
-              <span class="menu-option-note">{t.essence}</span>
-            </span>
-            <span class="menu-link-arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
-        ))
-      }
+      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>
+        Tools
+      </h2>
+      {tools.map((t) => (
+        <a class="menu-link menu-stagger" style={`--i:${stagger()}`} href={t.href}>
+          <span class="menu-link-glyph" aria-hidden="true">
+            {t.glyph}
+          </span>
+          <span class="menu-option-text">
+            <span class="menu-link-name">{t.name}</span>
+            <span class="menu-option-note">{t.essence}</span>
+          </span>
+          <span class="menu-link-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      ))}
     </section>
 
     <section class="menu-group" aria-label="Presentation style">
-      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>Presentation</h2>
-      {
-        VARIANTS.map((v) => (
-          <button
-            class="menu-option menu-stagger"
-            style={`--i:${stagger()}`}
-            type="button"
-            data-variant-btn={v.id}
-            title={v.note}
-          >
-            <span class="menu-option-text">
-              <span class={`menu-option-name menu-option-name--${v.id}`}>{v.name}</span>
-              <span class="menu-option-note">{v.essence}</span>
-            </span>
-            <span class="menu-option-mark" aria-hidden="true">✦</span>
-          </button>
-        ))
-      }
+      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>
+        Presentation
+      </h2>
+      {VARIANTS.map((v) => (
+        <button
+          class="menu-option menu-stagger"
+          style={`--i:${stagger()}`}
+          type="button"
+          data-variant-btn={v.id}
+          title={v.note}
+        >
+          <span class="menu-option-text">
+            <span class={`menu-option-name menu-option-name--${v.id}`}>{v.name}</span>
+            <span class="menu-option-note">{v.essence}</span>
+          </span>
+          <span class="menu-option-mark" aria-hidden="true">
+            ✦
+          </span>
+        </button>
+      ))}
     </section>
 
     {/* The four two-way preferences as one row: each well shows the state
@@ -139,31 +141,31 @@ const stagger = () => step++;
         drawn; the Molecule Lookup page carries the same choice with the full
         explanation, and both write one key and announce the change. */}
     <section class="menu-group" aria-label="Reading">
-      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>Reading</h2>
+      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>
+        Reading
+      </h2>
       <div class="flip-row menu-stagger" style={`--i:${stagger()}`}>
-        {
-          switches.map((sw) => (
-            <button
-              class="flip"
-              type="button"
-              {...{ [sw.attr]: sw.states[1].value }}
-              data-flip={sw.attr}
-              data-states={JSON.stringify(sw.states.map((st) => [st.value, st.word]))}
-            >
-              <span class="flip-well" aria-hidden="true">
-                {sw.states.map((st, i) => (
-                  <span class="flip-icon" data-when={st.value} hidden={i !== 0} set:html={st.icon} />
-                ))}
-              </span>
+        {switches.map((sw) => (
+          <button
+            class="flip"
+            type="button"
+            {...{ [sw.attr]: sw.states[1].value }}
+            data-flip={sw.attr}
+            data-states={JSON.stringify(sw.states.map((st) => [st.value, st.word]))}
+          >
+            <span class="flip-well" aria-hidden="true">
               {sw.states.map((st, i) => (
-                <span class="flip-state" data-when={st.value} hidden={i !== 0}>
-                  {st.word}
-                </span>
+                <span class="flip-icon" data-when={st.value} hidden={i !== 0} set:html={st.icon} />
               ))}
-              <span class="flip-label u-caps">{sw.label}</span>
-            </button>
-          ))
-        }
+            </span>
+            {sw.states.map((st, i) => (
+              <span class="flip-state" data-when={st.value} hidden={i !== 0}>
+                {st.word}
+              </span>
+            ))}
+            <span class="flip-label u-caps">{sw.label}</span>
+          </button>
+        ))}
       </div>
     </section>
 
@@ -171,14 +173,20 @@ const stagger = () => step++;
         it, and how to support it. Navigation, so it takes the Tools group's
         row shape rather than a toggle's. */}
     <section class="menu-group" aria-label="About">
-      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>About</h2>
+      <h2 class="menu-group-label u-caps menu-stagger" style={`--i:${stagger()}`}>
+        About
+      </h2>
       <a class="menu-link menu-stagger" style={`--i:${stagger()}`} href={href('/about/')}>
-        <span class="menu-link-glyph" aria-hidden="true">❦</span>
+        <span class="menu-link-glyph" aria-hidden="true">
+          ❦
+        </span>
         <span class="menu-option-text">
           <span class="menu-link-name">About the Atlas</span>
           <span class="menu-option-note">What this is, and how to get in touch</span>
         </span>
-        <span class="menu-link-arrow" aria-hidden="true">→</span>
+        <span class="menu-link-arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </section>
   </div>
@@ -237,9 +245,7 @@ const stagger = () => step++;
       const max = num(el.dataset.siMax);
       const unit = el.dataset.siUnit ?? '';
       const text =
-        system === 'imperial'
-          ? imperialText(v, min, max, unit)
-          : siText(v, min, max, unit);
+        system === 'imperial' ? imperialText(v, min, max, unit) : siText(v, min, max, unit);
       if (text !== null) el.textContent = text;
     });
   }
@@ -247,7 +253,7 @@ const stagger = () => step++;
   // Mirror variant / theme / glazing / units onto the menu's active marks.
   function syncMenu() {
     const v = VARIANT_IDS.find((id) =>
-      document.documentElement.classList.contains(`variant-${id}`)
+      document.documentElement.classList.contains(`variant-${id}`),
     );
     const t = resolvedTheme();
     const u = storedUnits();
@@ -342,7 +348,9 @@ const stagger = () => step++;
         /* storage unavailable — conversion still applies to this page */
       }
       applyUnits(uBtn.dataset.unitsSet);
-      document.dispatchEvent(new CustomEvent(UNITS_CHANGE_EVENT, { detail: uBtn.dataset.unitsSet }));
+      document.dispatchEvent(
+        new CustomEvent(UNITS_CHANGE_EVENT, { detail: uBtn.dataset.unitsSet }),
+      );
       syncMenu();
       return;
     }

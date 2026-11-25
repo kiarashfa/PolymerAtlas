@@ -47,7 +47,7 @@ const mechanical = num(NUMERIC.mechanical);
 
 const resistance = [
   ...Object.entries(data.chemical_resistance.solvent_resistance).map(([solvent, rv]) =>
-    describeRated(`Solvent: ${solvent}`, rv)
+    describeRated(`Solvent: ${solvent}`, rv),
   ),
   ...rated(RATED.resistance),
   ...num(NUMERIC.resistance),
@@ -60,10 +60,10 @@ const formula = (key: string) =>
   /^[A-Za-z]+\d/.test(key) ? key.replace(/\d/g, (d) => SUBS[Number(d)]) : key;
 
 const gasPermeability = data.chemical_resistance.gas_permeability.map((g) =>
-  describeProperty(formula(g.key), g)
+  describeProperty(formula(g.key), g),
 );
 const chiValues = data.chemical_resistance.interaction_parameter_chi.map((c) =>
-  describeProperty(c.key, c)
+  describeProperty(c.key, c),
 );
 
 const molecularWeight = num(NUMERIC.molecularWeight);
@@ -80,26 +80,29 @@ const bool = (v: boolean | null) => (v === null ? 'not yet determined' : v ? 'Ye
 
 <div class="data-blocks">
   <p class="legend" data-pagefind-ignore>
-    values with <a class="cite" href="#references"><sup>[n]</sup></a> cite the numbered
-    references<span class="sep">·</span><em>estimates are flagged</em><span class="sep">·</span
-    ><em>“not yet available” and “N/A” are honest states, not gaps</em>
+    values with{' '}
+    <a class="cite" href="#references">
+      <sup>[n]</sup>
+    </a>{' '}
+    cite the numbered references<span class="sep">·</span>
+    <em>estimates are flagged</em>
+    <span class="sep">·</span>
+    <em>“not yet available” and “N/A” are honest states, not gaps</em>
   </p>
 
   <Section {...sec.identity}>
     <StructureViewer data={data} />
     <dl class="fact-table">
       <FactRow label="Abbreviation">
-        {
-          data.abbreviation.length ? (
-            data.abbreviation.map((a) => (
-              <span class="chip" data-pagefind-weight="7">
-                {a}
-              </span>
-            ))
-          ) : (
-            <span class="none">—</span>
-          )
-        }
+        {data.abbreviation.length ? (
+          data.abbreviation.map((a) => (
+            <span class="chip" data-pagefind-weight="7">
+              {a}
+            </span>
+          ))
+        ) : (
+          <span class="none">—</span>
+        )}
       </FactRow>
       <FactRow label="Type">
         <span class="chip">{data.type === 'hub' ? 'polymer family (hub)' : 'variant'}</span>
@@ -117,33 +120,29 @@ const bool = (v: boolean | null) => (v === null ? 'not yet determined' : v ? 'Ye
         note={data.notation_note}
       />
       <FactRow label="Repeat unit (BigSMILES)">
-        {
-          data.repeat_unit ? (
-            <code class="smiles">{data.repeat_unit}</code>
-          ) : (
-            <span class="none">{data.notation_note ?? 'no meaningful single repeat unit'}</span>
-          )
-        }
+        {data.repeat_unit ? (
+          <code class="smiles">{data.repeat_unit}</code>
+        ) : (
+          <span class="none">{data.notation_note ?? 'no meaningful single repeat unit'}</span>
+        )}
       </FactRow>
       <FactRow label="IUPAC name">{data.iupac_name ?? <span class="none">—</span>}</FactRow>
       <FactRow label="Synonyms">
         {data.synonyms.length ? data.synonyms.join('; ') : <span class="none">—</span>}
       </FactRow>
       <FactRow label="Also known as">
-        {
-          data.aliases.length ? (
-            /* Aliases render here so Pagefind indexes every name
+        {data.aliases.length ? (
+          /* Aliases render here so Pagefind indexes every name
                variant (PE80, PE-HD, …), boosted so alias hits rank the
                entry itself first. */
-            data.aliases.map((a) => (
-              <span class="chip" data-pagefind-weight="7">
-                {a.name}
-              </span>
-            ))
-          ) : (
-            <span class="none">—</span>
-          )
-        }
+          data.aliases.map((a) => (
+            <span class="chip" data-pagefind-weight="7">
+              {a.name}
+            </span>
+          ))
+        ) : (
+          <span class="none">—</span>
+        )}
       </FactRow>
     </dl>
   </Section>
@@ -151,54 +150,51 @@ const bool = (v: boolean | null) => (v === null ? 'not yet determined' : v ? 'Ye
   <Section {...sec.classification}>
     <dl class="fact-table">
       <FactRow label="Chemical family">
-        {
-          data.chemical_family.length ? (
-            data.chemical_family.map((f) =>
-              familyPage.has(f) ? (
-                <a class="chip chip--family" data-pagefind-filter="family" href={familyPage.get(f)}>
-                  {f}
-                </a>
-              ) : (
-                <span class="chip chip--family" data-pagefind-filter="family">
-                  {f}
-                </span>
-              )
-            )
-          ) : (
-            <span class="none">—</span>
+        {data.chemical_family.length ? (
+          data.chemical_family.map((f) =>
+            familyPage.has(f) ? (
+              <a class="chip chip--family" data-pagefind-filter="family" href={familyPage.get(f)}>
+                {f}
+              </a>
+            ) : (
+              <span class="chip chip--family" data-pagefind-filter="family">
+                {f}
+              </span>
+            ),
           )
-        }
+        ) : (
+          <span class="none">—</span>
+        )}
       </FactRow>
       <FactRow label="Backbone class">{data.backbone_class ?? <span class="none">—</span>}</FactRow>
       <FactRow label="Polymerization mechanism">
-        {
-          data.polymerization_mechanism.length ? (
-            data.polymerization_mechanism.map((mch) =>
-              familyPage.has(mch) ? (
-                <a class="chip" href={familyPage.get(mch)}>
-                  {mch}
-                </a>
-              ) : (
-                <span class="chip">{mch}</span>
-              )
-            )
-          ) : (
-            <span class="none">—</span>
+        {data.polymerization_mechanism.length ? (
+          data.polymerization_mechanism.map((mch) =>
+            familyPage.has(mch) ? (
+              <a class="chip" href={familyPage.get(mch)}>
+                {mch}
+              </a>
+            ) : (
+              <span class="chip">{mch}</span>
+            ),
           )
-        }
+        ) : (
+          <span class="none">—</span>
+        )}
       </FactRow>
       <FactRow label="Constitutional monomer">
-        {
-          data.monomer.length ? (
-            data.monomer.map((mono) => (
-              <a class="ext-link" href={mono.wikipedia_url} rel="noopener">
-                {mono.name}<span class="ext-mark" aria-hidden="true">↗</span>
-              </a>
-            ))
-          ) : (
-            <span class="none">None (no single constitutional monomer)</span>
-          )
-        }
+        {data.monomer.length ? (
+          data.monomer.map((mono) => (
+            <a class="ext-link" href={mono.wikipedia_url} rel="noopener">
+              {mono.name}
+              <span class="ext-mark" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          ))
+        ) : (
+          <span class="none">None (no single constitutional monomer)</span>
+        )}
       </FactRow>
       <FactRow label="Polymer class">{data.polymer_class ?? <span class="none">—</span>}</FactRow>
     </dl>
@@ -209,32 +205,26 @@ const bool = (v: boolean | null) => (v === null ? 'not yet determined' : v ? 'Ye
       <FactRow label="Year of origin">{data.year_of_origin}</FactRow>
       <FactRow label="Era">{data.era}</FactRow>
       <FactRow label="Key figures">
-        {
-          data.key_figures.length ? (
-            data.key_figures.map((fig, i) => (
-              <>
-                {i > 0 && <span class="sep"> · </span>}
-                {personPage.has(fig) ? (
-                  <a class="figure-link" href={personPage.get(fig)}>
-                    {fig}
-                  </a>
-                ) : (
-                  fig
-                )}
-              </>
-            ))
-          ) : (
-            <span class="none">—</span>
-          )
-        }
+        {data.key_figures.length ? (
+          data.key_figures.map((fig, i) => (
+            <>
+              {i > 0 && <span class="sep"> · </span>}
+              {personPage.has(fig) ? (
+                <a class="figure-link" href={personPage.get(fig)}>
+                  {fig}
+                </a>
+              ) : (
+                fig
+              )}
+            </>
+          ))
+        ) : (
+          <span class="none">—</span>
+        )}
       </FactRow>
-      {
-        data.historical_events_referenced.length > 0 && (
-          <FactRow label="Events referenced">
-            {data.historical_events_referenced.join(' · ')}
-          </FactRow>
-        )
-      }
+      {data.historical_events_referenced.length > 0 && (
+        <FactRow label="Events referenced">{data.historical_events_referenced.join(' · ')}</FactRow>
+      )}
     </dl>
   </Section>
 
@@ -244,29 +234,23 @@ const bool = (v: boolean | null) => (v === null ? 'not yet determined' : v ? 'Ye
         {data.synthesis.polymerization_type ?? <span class="none">not yet available</span>}
       </FactRow>
       <FactRow label="Common monomers (feedstocks)">
-        {
-          data.synthesis.common_monomers.length ? (
-            data.synthesis.common_monomers.join(', ')
-          ) : (
-            <span class="none">not yet available</span>
-          )
-        }
+        {data.synthesis.common_monomers.length ? (
+          data.synthesis.common_monomers.join(', ')
+        ) : (
+          <span class="none">not yet available</span>
+        )}
       </FactRow>
       <FactRow label="Catalysts">
-        {
-          data.synthesis.catalysts.length ? (
-            data.synthesis.catalysts.join('; ')
-          ) : (
-            <span class="none">not yet available</span>
-          )
-        }
+        {data.synthesis.catalysts.length ? (
+          data.synthesis.catalysts.join('; ')
+        ) : (
+          <span class="none">not yet available</span>
+        )}
       </FactRow>
     </dl>
-    {
-      data.synthesis.industrial_process_notes && (
-        <p class="section-prose">{data.synthesis.industrial_process_notes}</p>
-      )
-    }
+    {data.synthesis.industrial_process_notes && (
+      <p class="section-prose">{data.synthesis.industrial_process_notes}</p>
+    )}
   </Section>
 
   <Section {...sec.structure}>
@@ -278,131 +262,124 @@ const bool = (v: boolean | null) => (v === null ? 'not yet determined' : v ? 'Ye
         {data.structure_morphology.crystal_structure ?? <span class="none">not yet available</span>}
       </FactRow>
     </dl>
-    {
-      morphProps.length > 0 && (
-        <dl class="prop-table">
-          {morphProps.map((p) => (
-            <PropRow prop={p} citeNumbers={numberFor} />
-          ))}
-        </dl>
-      )
-    }
+    {morphProps.length > 0 && (
+      <dl class="prop-table">
+        {morphProps.map((p) => (
+          <PropRow prop={p} citeNumbers={numberFor} />
+        ))}
+      </dl>
+    )}
 
     <h3 class="sub-head">Molecular weight</h3>
     <dl class="prop-table">
-      {molecularWeight.map((p) => <PropRow prop={p} citeNumbers={numberFor} />)}
+      {molecularWeight.map((p) => (
+        <PropRow prop={p} citeNumbers={numberFor} />
+      ))}
     </dl>
 
-    {
-      data.structure_morphology.mark_houwink.length > 0 ? (
-        <MarkHouwinkTable
-          entries={data.structure_morphology.mark_houwink}
-          citeNumbers={numberFor}
-        />
-      ) : (
-        <>
-          <h3 class="sub-head">Mark-Houwink constants</h3>
-          <p class="none sub-none">not yet available</p>
-        </>
-      )
-    }
+    {data.structure_morphology.mark_houwink.length > 0 ? (
+      <MarkHouwinkTable entries={data.structure_morphology.mark_houwink} citeNumbers={numberFor} />
+    ) : (
+      <>
+        <h3 class="sub-head">Mark-Houwink constants</h3>
+        <p class="none sub-none">not yet available</p>
+      </>
+    )}
 
-    {
-      data.structure_morphology.chain_flexibility_notes && (
-        <p class="section-prose">{data.structure_morphology.chain_flexibility_notes}</p>
-      )
-    }
-    {
-      data.structure_morphology.tg_relation_notes && (
-        <p class="section-prose">{data.structure_morphology.tg_relation_notes}</p>
-      )
-    }
+    {data.structure_morphology.chain_flexibility_notes && (
+      <p class="section-prose">{data.structure_morphology.chain_flexibility_notes}</p>
+    )}
+    {data.structure_morphology.tg_relation_notes && (
+      <p class="section-prose">{data.structure_morphology.tg_relation_notes}</p>
+    )}
   </Section>
 
   <Section {...sec.physical}>
     <dl class="prop-table">
-      {physical.map((p) => <PropRow prop={p} citeNumbers={numberFor} />)}
+      {physical.map((p) => (
+        <PropRow prop={p} citeNumbers={numberFor} />
+      ))}
     </dl>
   </Section>
 
   <Section {...sec.thermal}>
     <dl class="prop-table">
-      {thermal.map((p) => <PropRow prop={p} citeNumbers={numberFor} />)}
+      {thermal.map((p) => (
+        <PropRow prop={p} citeNumbers={numberFor} />
+      ))}
     </dl>
   </Section>
 
   <Section {...sec.mechanical}>
     <dl class="prop-table">
-      {mechanical.map((p) => <PropRow prop={p} citeNumbers={numberFor} />)}
+      {mechanical.map((p) => (
+        <PropRow prop={p} citeNumbers={numberFor} />
+      ))}
     </dl>
   </Section>
 
   <Section {...sec.resistance}>
     <dl class="prop-table">
-      {resistance.map((p) => <PropRow prop={p} citeNumbers={numberFor} />)}
+      {resistance.map((p) => (
+        <PropRow prop={p} citeNumbers={numberFor} />
+      ))}
     </dl>
 
     <h3 class="sub-head">Gas permeability</h3>
-    {
-      gasPermeability.length > 0 ? (
-        <dl class="prop-table">
-          {gasPermeability.map((p) => (
-            <PropRow prop={p} citeNumbers={numberFor} />
-          ))}
-        </dl>
-      ) : (
-        <p class="none sub-none">not yet available</p>
-      )
-    }
+    {gasPermeability.length > 0 ? (
+      <dl class="prop-table">
+        {gasPermeability.map((p) => (
+          <PropRow prop={p} citeNumbers={numberFor} />
+        ))}
+      </dl>
+    ) : (
+      <p class="none sub-none">not yet available</p>
+    )}
 
     <h3 class="sub-head">Polymer-solvent interaction parameter (χ)</h3>
-    {
-      chiValues.length > 0 ? (
-        <dl class="prop-table">
-          {chiValues.map((p) => (
-            <PropRow prop={p} citeNumbers={numberFor} />
-          ))}
-        </dl>
-      ) : (
-        <p class="none sub-none">not yet available</p>
-      )
-    }
+    {chiValues.length > 0 ? (
+      <dl class="prop-table">
+        {chiValues.map((p) => (
+          <PropRow prop={p} citeNumbers={numberFor} />
+        ))}
+      </dl>
+    ) : (
+      <p class="none sub-none">not yet available</p>
+    )}
   </Section>
 
   <Section {...sec.processing}>
     <dl class="fact-table">
       <FactRow label="Processing methods">
-        {
-          data.processing.processing_methods.length ? (
-            data.processing.processing_methods.map((pm) => <span class="chip">{pm}</span>)
-          ) : (
-            <span class="none">not yet available</span>
-          )
-        }
+        {data.processing.processing_methods.length ? (
+          data.processing.processing_methods.map((pm) => <span class="chip">{pm}</span>)
+        ) : (
+          <span class="none">not yet available</span>
+        )}
       </FactRow>
       <FactRow label="Drying required">{bool(data.processing.drying_required)}</FactRow>
     </dl>
     <dl class="prop-table">
-      {processingProps.map((p) => <PropRow prop={p} citeNumbers={numberFor} />)}
+      {processingProps.map((p) => (
+        <PropRow prop={p} citeNumbers={numberFor} />
+      ))}
     </dl>
   </Section>
 
   <Section {...sec.applications}>
-    {
-      data.applications.length ? (
-        <ul class="app-list">
-          {data.applications.map((app) => (
-            <li class="app-sector">
-              <span class="app-sector-name">{app.sector}</span>
-              <span class="app-examples">{app.examples.join(' · ')}</span>
-              {app.notes && <span class="app-notes">{app.notes}</span>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="none">not yet available</p>
-      )
-    }
+    {data.applications.length ? (
+      <ul class="app-list">
+        {data.applications.map((app) => (
+          <li class="app-sector">
+            <span class="app-sector-name">{app.sector}</span>
+            <span class="app-examples">{app.examples.join(' · ')}</span>
+            {app.notes && <span class="app-notes">{app.notes}</span>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="none">not yet available</p>
+    )}
   </Section>
 
   <Section {...sec.environmental}>
@@ -413,16 +390,16 @@ const bool = (v: boolean | null) => (v === null ? 'not yet determined' : v ? 'Ye
         {data.environmental.degradation_pathway ?? <span class="none">not yet available</span>}
       </FactRow>
     </dl>
-    {
-      data.environmental.environmental_notes && (
-        <p class="section-prose">{data.environmental.environmental_notes}</p>
-      )
-    }
+    {data.environmental.environmental_notes && (
+      <p class="section-prose">{data.environmental.environmental_notes}</p>
+    )}
   </Section>
 
   <Section {...sec.toxicity}>
     <dl class="prop-table">
-      {toxicity.map((p) => <PropRow prop={p} citeNumbers={numberFor} />)}
+      {toxicity.map((p) => (
+        <PropRow prop={p} citeNumbers={numberFor} />
+      ))}
     </dl>
     {data.toxicity_safety.safety_notes && (
       <p class="section-prose">{data.toxicity_safety.safety_notes}</p>

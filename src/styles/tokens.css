@@ -19,12 +19,13 @@
      design — the canonical faces are commercial (not self-hostable) and
      free lookalikes would alter the design; instead each stack carries a
      true equivalent per platform (Windows / macOS / Linux). */
-  --font-gilt: 'Palatino Linotype', Palatino, 'URW Palladio L', P052, 'Book Antiqua',
-    'Iowan Old Style', Georgia, serif;
-  --font-vellum: Garamond, 'EB Garamond', 'Hoefler Text', 'Goudy Old Style', Perpetua,
-    'Palatino Linotype', Palatino, Georgia, serif;
-  --font-atelier: Constantia, Charter, 'Bitstream Charter', Cambria, 'Georgia Pro',
+  --font-gilt:
+    'Palatino Linotype', Palatino, 'URW Palladio L', P052, 'Book Antiqua', 'Iowan Old Style',
     Georgia, serif;
+  --font-vellum:
+    Garamond, 'EB Garamond', 'Hoefler Text', 'Goudy Old Style', Perpetua, 'Palatino Linotype',
+    Palatino, Georgia, serif;
+  --font-atelier: Constantia, Charter, 'Bitstream Charter', Cambria, 'Georgia Pro', Georgia, serif;
 
   /* Gilt (default): the fine-press private edition */
   --font-serif: var(--font-gilt);
@@ -108,13 +109,27 @@
 }
 
 /* Era scoping: any element inside .era-c-N sees that era's color. */
-.era-c-0 { --era-color: var(--era-0); }
-.era-c-1 { --era-color: var(--era-1); }
-.era-c-2 { --era-color: var(--era-2); }
-.era-c-3 { --era-color: var(--era-3); }
-.era-c-4 { --era-color: var(--era-4); }
-.era-c-5 { --era-color: var(--era-5); }
-.era-c-6 { --era-color: var(--era-6); }
+.era-c-0 {
+  --era-color: var(--era-0);
+}
+.era-c-1 {
+  --era-color: var(--era-1);
+}
+.era-c-2 {
+  --era-color: var(--era-2);
+}
+.era-c-3 {
+  --era-color: var(--era-3);
+}
+.era-c-4 {
+  --era-color: var(--era-4);
+}
+.era-c-5 {
+  --era-color: var(--era-5);
+}
+.era-c-6 {
+  --era-color: var(--era-6);
+}
 
 /* --- Variant overlays: deliberate, minor deltas --------------------------- */
 .variant-vellum {

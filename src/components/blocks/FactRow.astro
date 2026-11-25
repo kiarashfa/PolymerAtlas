@@ -9,5 +9,7 @@ const { label } = Astro.props;
 
 <div class="fact">
   <dt class="fact-label">{label}</dt>
-  <dd class="fact-value"><slot /></dd>
+  <dd class="fact-value">
+    <slot />
+  </dd>
 </div>

@@ -40,36 +40,39 @@ const currentEra = members.length ? eraIndex(members[0].era) : 0;
 const firstYear = members[0]?.year;
 const lastYear = members.at(-1)?.year;
 const span = firstYear === lastYear ? String(firstYear ?? '') : `${firstYear} → ${lastYear}`;
-const kindLabel =
-  data.kind === 'chemical-family' ? 'Chemical family' : 'Polymerization mechanism';
+const kindLabel = data.kind === 'chemical-family' ? 'Chemical family' : 'Polymerization mechanism';
 
 const description =
-  narrative.data.tagline ??
-  subtitle ??
-  `${title}: ${members.length} entries in PolymerAtlas.`;
+  narrative.data.tagline ?? subtitle ?? `${title}: ${members.length} entries in PolymerAtlas.`;
 ---
 
 <Base title={title} description={description}>
   <article class={`era-c-${currentEra}`} data-pagefind-body data-pagefind-filter="type:family">
     <nav class="era-strip" aria-label="Eras" data-pagefind-ignore>
-      {
-        eras.map((era, i) => (
-          <a
-            class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
-            href={href(`/timeline/#era-${i}`)}
-            title={era.name}
-          >
-            <span class="era-strip-label">{eraShortName(era.name)}</span>
-          </a>
-        ))
-      }
+      {eras.map((era, i) => (
+        <a
+          class:list={[`era-c-${i}`, { 'is-current': i === currentEra }]}
+          href={href(`/timeline/#era-${i}`)}
+          title={era.name}
+        >
+          <span class="era-strip-label">{eraShortName(era.name)}</span>
+        </a>
+      ))}
     </nav>
 
     <header class="hero">
       <p class="hero-eyebrow">{kindLabel}</p>
-      <div class="hero-year hero-year--span" data-pagefind-meta="year">{span}</div>
-      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>{title}</h1>
-      {subtitle && <p class="hero-subtitle" data-pagefind-meta="subtitle">{subtitle}</p>}
+      <div class="hero-year hero-year--span" data-pagefind-meta="year">
+        {span}
+      </div>
+      <h1 class="hero-title" transition:name={`ed-${narrative.data.id}`}>
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="hero-subtitle" data-pagefind-meta="subtitle">
+          {subtitle}
+        </p>
+      )}
       <p class="hero-meta">
         <span class="chip">{members.length} members</span>
       </p>
@@ -80,17 +83,17 @@ const description =
       <nav class="rail" aria-label="Sections" data-pagefind-ignore>
         <ul class="rail-list">
           <li>
-            <a href="#narrative"><span class="rail-num">00</span> The Story</a>
+            <a href="#narrative">
+              <span class="rail-num">00</span> The Story
+            </a>
           </li>
-          {
-            FAMILY_SECTIONS.map((s) => (
-              <li>
-                <a href={`#${s.id}`}>
-                  <span class="rail-num">{s.num}</span> {s.title}
-                </a>
-              </li>
-            ))
-          }
+          {FAMILY_SECTIONS.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>
+                <span class="rail-num">{s.num}</span> {s.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -102,23 +105,21 @@ const description =
         <div class="data-blocks">
           <Section {...sec.members}>
             <div class="cat-rows cat-rows--embed" data-pagefind-ignore>
-              {
-                members.map((row) => (
-                  <a class={`cat-row era-c-${eraIndex(row.era)}`} href={row.path}>
-                    <span class="cat-row-year">
-                      <b>{row.year}</b>
-                      <span class="type-badge">{row.concept ? 'concept' : 'polymer'}</span>
-                    </span>
-                    <span class="cat-row-main">
-                      <span class="cat-row-title">{row.title}</span>
-                      {row.subtitle && <span class="cat-row-sub">{row.subtitle}</span>}
-                    </span>
-                    <span class="cat-row-meta">
-                      <span class="cat-row-era">{eraShortName(row.era)}</span>
-                    </span>
-                  </a>
-                ))
-              }
+              {members.map((row) => (
+                <a class={`cat-row era-c-${eraIndex(row.era)}`} href={row.path}>
+                  <span class="cat-row-year">
+                    <b>{row.year}</b>
+                    <span class="type-badge">{row.concept ? 'concept' : 'polymer'}</span>
+                  </span>
+                  <span class="cat-row-main">
+                    <span class="cat-row-title">{row.title}</span>
+                    {row.subtitle && <span class="cat-row-sub">{row.subtitle}</span>}
+                  </span>
+                  <span class="cat-row-meta">
+                    <span class="cat-row-era">{eraShortName(row.era)}</span>
+                  </span>
+                </a>
+              ))}
             </div>
           </Section>
 

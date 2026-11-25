@@ -55,7 +55,9 @@ import { eras, eraShortName, href } from '../../lib/content';
       </select>
       <select aria-label="Era" data-search-era>
         <option value="">Any era</option>
-        {eras.map((era) => <option value={eraShortName(era.name)}>{eraShortName(era.name)}</option>)}
+        {eras.map((era) => (
+          <option value={eraShortName(era.name)}>{eraShortName(era.name)}</option>
+        ))}
       </select>
       <span class="search-count" data-search-count></span>
     </div>
@@ -82,9 +84,7 @@ import { eras, eraShortName, href } from '../../lib/content';
   // preload helper, and the `__VITE_PRELOAD__` placeholder is left
   // unresolved in the built page — a runtime ReferenceError that silently
   // puts the UI in its "index not available" state.
-  const importRuntime = new Function('path', 'return import(path)') as (
-    p: string
-  ) => Promise<any>;
+  const importRuntime = new Function('path', 'return import(path)') as (p: string) => Promise<any>;
 
   async function ensurePagefind() {
     if (pagefind || loadFailed) return;
@@ -145,7 +145,7 @@ import { eras, eraShortName, href } from '../../lib/content';
             ${d.meta.subtitle ? `<span class="search-result-sub">${d.meta.subtitle}</span>` : ''}
             <span class="search-result-excerpt">${d.excerpt}</span>
           </a>
-        </li>`
+        </li>`,
       )
       .join('');
   }

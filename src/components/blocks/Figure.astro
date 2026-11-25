@@ -20,32 +20,29 @@ interface Props {
 const { src, alt, caption, source_url, author, license, attribution_text } = Astro.props;
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/**/*.{png,jpg,jpeg,webp,avif,svg}'
+  '../../assets/**/*.{png,jpg,jpeg,webp,avif,svg}',
 );
 const key = src.replace(/^~\//, '../../');
 const loader = images[key];
 if (!loader) throw new Error(`Figure: unknown asset "${src}" (resolved to "${key}")`);
 const image = (await loader()).default;
 
-const attribution =
-  attribution_text ?? ([author, license].filter(Boolean).join(' · ') || null);
+const attribution = attribution_text ?? ([author, license].filter(Boolean).join(' · ') || null);
 ---
 
 <figure class="fig">
   <Image src={image} alt={alt} class="fig-img" />
-  {
-    (caption || attribution) && (
-      <figcaption class="fig-caption">
-        {caption && <span>{caption}</span>}
-        {attribution &&
-          (source_url ? (
-            <a class="fig-attribution" href={source_url} rel="noopener">
-              {attribution}
-            </a>
-          ) : (
-            <span class="fig-attribution">{attribution}</span>
-          ))}
-      </figcaption>
-    )
-  }
+  {(caption || attribution) && (
+    <figcaption class="fig-caption">
+      {caption && <span>{caption}</span>}
+      {attribution &&
+        (source_url ? (
+          <a class="fig-attribution" href={source_url} rel="noopener">
+            {attribution}
+          </a>
+        ) : (
+          <span class="fig-attribution">{attribution}</span>
+        ))}
+    </figcaption>
+  )}
 </figure>

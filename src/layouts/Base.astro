@@ -69,22 +69,23 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    {
-      home && (
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: SITE_NAME,
-            url: canonical.href,
-            description,
-          })}
-        />
-      )
-    }
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+    {home && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: canonical.href,
+          description,
+        })}
+      />
+    )}
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
     ></script>
     <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
       window.dataLayer = window.dataLayer || [];
@@ -112,7 +113,9 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
     <ClientRouter />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <header class="site-head">
       <a class="site-title" href={href('/')}>
         <AtlasMark class="site-mark" size={30} />
@@ -122,18 +125,24 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
         <a href={href('/catalogue/')} aria-current={current === 'catalogue' ? 'page' : undefined}>
           Catalogue
         </a>
-        <span class="nav-sep" aria-hidden="true">·</span>
+        <span class="nav-sep" aria-hidden="true">
+          ·
+        </span>
         <a href={href('/timeline/')} aria-current={current === 'timeline' ? 'page' : undefined}>
           Timeline
         </a>
-        <span class="nav-sep" aria-hidden="true">·</span>
+        <span class="nav-sep" aria-hidden="true">
+          ·
+        </span>
         <a
           href={href('/constellation/')}
           aria-current={current === 'constellation' ? 'page' : undefined}
         >
           Constellation
         </a>
-        <span class="nav-sep" aria-hidden="true">·</span>
+        <span class="nav-sep" aria-hidden="true">
+          ·
+        </span>
         <a href={href('/families/')} aria-current={current === 'families' ? 'page' : undefined}>
           Families
         </a>
@@ -159,9 +168,13 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
           <a href={href('/tools/')}>Tools</a>
           <a href={href('/about/')}>About</a>
         </nav>
-        <span class="foot-copy">© {COPYRIGHT_YEARS} {COPYRIGHT_HOLDER}</span>
+        <span class="foot-copy">
+          © {COPYRIGHT_YEARS} {COPYRIGHT_HOLDER}
+        </span>
       </div>
-      <p class="foot-tag">{SITE_NAME}, {SITE_TAGLINE}.</p>
+      <p class="foot-tag">
+        {SITE_NAME}, {SITE_TAGLINE}.
+      </p>
     </footer>
   </body>
 </html>
@@ -224,7 +237,7 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
           }
         }
       },
-      { rootMargin: '-20% 0px -70% 0px' }
+      { rootMargin: '-20% 0px -70% 0px' },
     );
     document.querySelectorAll('[data-spy]').forEach((s) => spy!.observe(s));
   }

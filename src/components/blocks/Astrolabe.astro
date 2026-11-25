@@ -73,7 +73,14 @@ interface Mark {
   hit: string;
 }
 const marks: Mark[] = [];
-const eraGeom: { i: number; arc: string; numeral: [number, number]; year: [number, number]; start: number; name: string }[] = [];
+const eraGeom: {
+  i: number;
+  arc: string;
+  numeral: [number, number];
+  year: [number, number];
+  start: number;
+  name: string;
+}[] = [];
 
 let slot = 0;
 eras.forEach((era, i) => {
@@ -133,7 +140,7 @@ const bottomArc = arc(R.legend, 250, 110, 0);
 const pages = await openingPages();
 const now = new Date();
 const buildDay = Math.floor(
-  Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86_400_000
+  Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86_400_000,
 );
 const restId = pages[pageForDay(buildDay, pages.length)]?.id;
 const rest = marks.find((m) => m.id === restId) ?? marks[0];
@@ -164,44 +171,46 @@ const markSize = 96;
     <circle cx={C} cy={C} r={R.inner} class="dial-hair"></circle>
 
     <g class="dial-grad" aria-hidden="true">
-      {graduations.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
+      {graduations.map(([x1, y1, x2, y2]) => (
+        <line x1={x1} y1={y1} x2={x2} y2={y2} />
+      ))}
     </g>
 
-    {
-      eraGeom.map((e) => (
-        <a
-          class={`dial-era era-c-${e.i}`}
-          href={href(`/timeline/#era-${e.i}`)}
-          aria-label={`${e.name}, on the timeline`}
+    {eraGeom.map((e) => (
+      <a
+        class={`dial-era era-c-${e.i}`}
+        href={href(`/timeline/#era-${e.i}`)}
+        aria-label={`${e.name}, on the timeline`}
+      >
+        <path class="dial-era-arc" d={e.arc} />
+        <text
+          class="dial-era-num"
+          x={e.numeral[0]}
+          y={e.numeral[1]}
+          text-anchor="middle"
+          dominant-baseline="central"
         >
-          <path class="dial-era-arc" d={e.arc} />
-          <text
-            class="dial-era-num"
-            x={e.numeral[0]}
-            y={e.numeral[1]}
-            text-anchor="middle"
-            dominant-baseline="central"
-          >
-            {ERA_NUMERALS[e.i]}
-          </text>
-        </a>
-      ))
-    }
+          {ERA_NUMERALS[e.i]}
+        </text>
+      </a>
+    ))}
     <g class="dial-years" aria-hidden="true">
-      {
-        eraGeom.map((e) => (
-          <text x={e.year[0]} y={e.year[1]} text-anchor="middle" dominant-baseline="central">
-            {e.start}
-          </text>
-        ))
-      }
+      {eraGeom.map((e) => (
+        <text x={e.year[0]} y={e.year[1]} text-anchor="middle" dominant-baseline="central">
+          {e.start}
+        </text>
+      ))}
     </g>
 
     <text class="dial-legend" aria-hidden="true">
-      <textPath href="#dial-legend-top" startOffset="50%" text-anchor="middle">Atlas of Polymers</textPath>
+      <textPath href="#dial-legend-top" startOffset="50%" text-anchor="middle">
+        Atlas of Polymers
+      </textPath>
     </text>
     <text class="dial-legend dial-legend--sub" aria-hidden="true">
-      <textPath href="#dial-legend-bottom" startOffset="50%" text-anchor="middle">{legendBottom}</textPath>
+      <textPath href="#dial-legend-bottom" startOffset="50%" text-anchor="middle">
+        {legendBottom}
+      </textPath>
     </text>
 
     <g class="dial-rule" data-rule style={`--turn:${rest.angle}deg`} aria-hidden="true">
@@ -210,35 +219,31 @@ const markSize = 96;
     </g>
 
     <g class="dial-marks">
-      {
-        marks.map((m) => (
-          <a
-            class={`dial-mark era-c-${m.era}`}
-            href={m.path}
-            aria-label={`${m.year}, ${m.title}`}
-            data-id={m.id}
-            data-angle={m.angle}
-            data-year={m.year}
-            data-title={m.title}
-            data-sub={m.subtitle ?? ''}
-            data-era={m.era}
-            data-era-name={eraGeom[m.era].name}
-          >
-            <path class="dial-hit" d={m.hit} />
-            {m.line ? (
-              <line
-                class="dial-tick"
-                x1={m.line[0]}
-                y1={m.line[1]}
-                x2={m.line[2]}
-                y2={m.line[3]}
-              />
-            ) : (
-              <path class="dial-tick dial-tick--concept" transform={m.diamond} d="M0 -6 4 0 0 6 -4 0Z" />
-            )}
-          </a>
-        ))
-      }
+      {marks.map((m) => (
+        <a
+          class={`dial-mark era-c-${m.era}`}
+          href={m.path}
+          aria-label={`${m.year}, ${m.title}`}
+          data-id={m.id}
+          data-angle={m.angle}
+          data-year={m.year}
+          data-title={m.title}
+          data-sub={m.subtitle ?? ''}
+          data-era={m.era}
+          data-era-name={eraGeom[m.era].name}
+        >
+          <path class="dial-hit" d={m.hit} />
+          {m.line ? (
+            <line class="dial-tick" x1={m.line[0]} y1={m.line[1]} x2={m.line[2]} y2={m.line[3]} />
+          ) : (
+            <path
+              class="dial-tick dial-tick--concept"
+              transform={m.diamond}
+              d="M0 -6 4 0 0 6 -4 0Z"
+            />
+          )}
+        </a>
+      ))}
     </g>
 
     <g transform={`translate(${C - markSize / 2} ${C - markSize / 2})`} aria-hidden="true">
@@ -247,17 +252,34 @@ const markSize = 96;
     <circle cx={C} cy={C} r="5" class="dial-pivot" aria-hidden="true"></circle>
   </svg>
 
-  <noscript><style>.astro-dial .dial-rule, .astro-dial .dial-readout { opacity: 1; }</style></noscript>
+  <noscript>
+    <style>
+      .astro-dial .dial-rule,
+      .astro-dial .dial-readout {
+        opacity: 1;
+      }
+    </style>
+  </noscript>
   <div
     class={`dial-readout era-c-${rest.era}`}
     data-readout
     data-side={rest.angle > 90 && rest.angle < 270 ? 'top' : 'bottom'}
   >
-    <p class="dial-readout-era u-caps" data-r-era>{eraGeom[rest.era].name}</p>
-    <p class="dial-readout-year" data-r-year>{rest.year}</p>
-    <p class="dial-readout-title" data-r-title>{rest.title}</p>
-    <p class="dial-readout-sub" data-r-sub>{rest.subtitle}</p>
-    <a class="dial-readout-link" href={rest.path} data-r-link>Read the entry →</a>
+    <p class="dial-readout-era u-caps" data-r-era>
+      {eraGeom[rest.era].name}
+    </p>
+    <p class="dial-readout-year" data-r-year>
+      {rest.year}
+    </p>
+    <p class="dial-readout-title" data-r-title>
+      {rest.title}
+    </p>
+    <p class="dial-readout-sub" data-r-sub>
+      {rest.subtitle}
+    </p>
+    <a class="dial-readout-link" href={rest.path} data-r-link>
+      Read the entry →
+    </a>
   </div>
 </div>
 
@@ -314,7 +336,9 @@ const markSize = 96;
       // crossing, so the rule never runs through the words.
       place(target > 90 && target < 270 ? 'top' : 'bottom', animate);
       const d = mark.dataset;
-      readout.classList.remove(...Array.from(readout.classList).filter((c) => c.startsWith('era-c-')));
+      readout.classList.remove(
+        ...Array.from(readout.classList).filter((c) => c.startsWith('era-c-')),
+      );
       readout.classList.add(`era-c-${d.era}`);
       out.era.textContent = d.eraName ?? '';
       out.year.textContent = d.year ?? '';

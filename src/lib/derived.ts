@@ -169,7 +169,7 @@ export async function relatedFor(id: string): Promise<(CatalogueRecord & { score
       (a, b) =>
         b.score - a.score ||
         Math.abs(a.year - self.year) - Math.abs(b.year - self.year) ||
-        a.id.localeCompare(b.id)
+        a.id.localeCompare(b.id),
     )
     .slice(0, weights.top_n);
 }

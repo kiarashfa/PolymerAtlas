@@ -21,7 +21,7 @@ export const evidenceLevelEnum = z.enum(['peer-reviewed', 'handbook', 'datasheet
 // and `estimated` must always point to a references.bib key.
 const requireSourceUnlessUnresearched = (
   data: { source?: string; status: z.infer<typeof statusEnum> },
-  ctx: z.RefinementCtx
+  ctx: z.RefinementCtx,
 ) => {
   const needsSource = data.status === 'verified' || data.status === 'estimated';
   if (needsSource && !data.source) {
@@ -58,7 +58,7 @@ export type PropertyValue = z.infer<typeof propertyValueSchema>;
 // placeholder doesn't force the whole table to placeholder.
 const keyedPropertyValueObject = propertyValueObject.extend({ key: z.string() });
 export const keyedPropertyValueSchema = keyedPropertyValueObject.superRefine(
-  requireSourceUnlessUnresearched
+  requireSourceUnlessUnresearched,
 );
 export type KeyedPropertyValue = z.infer<typeof keyedPropertyValueSchema>;
 export const keyedPropertyArraySchema = z.array(keyedPropertyValueSchema).default([]);

@@ -41,7 +41,7 @@ function checkPair(
   errors: string[],
   /** Compilation pages have no year/era of their own (a family spans the
    *  whole timeline) — pass false to skip the chronology agreement checks. */
-  dated = true
+  dated = true,
 ): void {
   const nIds = ids(join(root, narrativeDir), '.mdx');
   const dIds = ids(join(root, dataDir), '.json');
@@ -52,8 +52,7 @@ function checkPair(
 
   for (const id of nIds) {
     const fm = frontmatter(join(root, narrativeDir, `${id}.mdx`));
-    if (fm.id !== id)
-      errors.push(`${narrativeDir}/${id}.mdx frontmatter id "${fm.id}" ≠ filename`);
+    if (fm.id !== id) errors.push(`${narrativeDir}/${id}.mdx frontmatter id "${fm.id}" ≠ filename`);
     if (dated && !fm.era) errors.push(`${narrativeDir}/${id}.mdx has no era`);
     if (!dIds.includes(id)) continue;
     const data = JSON.parse(readFileSync(join(root, dataDir, `${id}.json`), 'utf-8'));
@@ -63,7 +62,7 @@ function checkPair(
       errors.push(`${id}: era differs between narrative ("${fm.era}") and data ("${data.era}")`);
     if (fm.year_of_origin && data.year_of_origin !== Number(fm.year_of_origin))
       errors.push(
-        `${id}: year_of_origin differs between narrative (${fm.year_of_origin}) and data (${data.year_of_origin})`
+        `${id}: year_of_origin differs between narrative (${fm.year_of_origin}) and data (${data.year_of_origin})`,
       );
     // key_figures is authored in BOTH files and read from both — the hero and
     // the person-page cross-linking use the narrative's copy, the History
@@ -74,9 +73,7 @@ function checkPair(
       const a = fmFigures.join(' | ');
       const b = (data.key_figures as string[]).join(' | ');
       if (a !== b)
-        errors.push(
-          `${id}: key_figures differ between narrative ([${a}]) and data ([${b}])`
-        );
+        errors.push(`${id}: key_figures differ between narrative ([${a}]) and data ([${b}])`);
     }
   }
 }
@@ -89,7 +86,8 @@ function checkCitations(root: string, dataDir: string, errors: string[]): void {
     const used = new Set<string>();
     collectSources(data, used);
     for (const key of used) {
-      if (!bib.has(key)) errors.push(`${dataDir}/${id}.json cites "${key}" — not in references.bib`);
+      if (!bib.has(key))
+        errors.push(`${dataDir}/${id}.json cites "${key}" — not in references.bib`);
       if (!listed.includes(key))
         errors.push(`${dataDir}/${id}.json cites "${key}" — missing from its references[]`);
     }
@@ -104,12 +102,7 @@ function checkCitations(root: string, dataDir: string, errors: string[]): void {
  *  derived from it (scripts/story-refinement/sync-images.mjs), so a
  *  disagreement means the sync was not run and the published provenance
  *  record no longer matches the page. */
-function checkPlates(
-  root: string,
-  narrativeDir: string,
-  dataDir: string,
-  errors: string[]
-): void {
+function checkPlates(root: string, narrativeDir: string, dataDir: string, errors: string[]): void {
   for (const id of ids(join(root, narrativeDir), '.mdx')) {
     const mdx = readFileSync(join(root, narrativeDir, `${id}.mdx`), 'utf-8');
     const { plates, errors: bad } = parsePlates(mdx);
@@ -144,7 +137,7 @@ function checkFormulas(root: string, dataDir: string, errors: string[]): void {
     if (!f?.empirical || !f?.structural) continue;
     if (sameAtoms(f.empirical, f.structural) === false)
       errors.push(
-        `${dataDir}/${id}.json: structural formula "${f.structural}" does not have the same atoms as empirical "${f.empirical}"`
+        `${dataDir}/${id}.json: structural formula "${f.structural}" does not have the same atoms as empirical "${f.empirical}"`,
       );
   }
 }
@@ -158,7 +151,9 @@ function checkBibComplete(root: string, errors: string[]): void {
       !entry.url ? 'url' : null,
     ].filter(Boolean);
     if (missing.length)
-      errors.push(`references.bib entry "${entry.key}" is incomplete: missing ${missing.join(', ')}`);
+      errors.push(
+        `references.bib entry "${entry.key}" is incomplete: missing ${missing.join(', ')}`,
+      );
   }
 }
 
@@ -189,7 +184,7 @@ export default function integrity(): AstroIntegration {
         if (errors.length) {
           throw new Error(
             `Content integrity check failed (${errors.length} violation${errors.length === 1 ? '' : 's'}):\n` +
-              errors.map((e) => `  ✗ ${e}`).join('\n')
+              errors.map((e) => `  ✗ ${e}`).join('\n'),
           );
         }
         logger.info('content integrity ✓ (pairing, citations, references.bib, plates, formulas)');

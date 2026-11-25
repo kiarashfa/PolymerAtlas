@@ -106,7 +106,14 @@ const drawings = import.meta.glob<string>('../assets/structures/*.svg', {
   import: 'default',
   eager: true,
 });
-const drawn = new Set(Object.keys(drawings).map((path) => path.split('/').pop()!.replace(/\.svg$/, '')));
+const drawn = new Set(
+  Object.keys(drawings).map((path) =>
+    path
+      .split('/')
+      .pop()!
+      .replace(/\.svg$/, ''),
+  ),
+);
 const structureUrl = (id: string) => (drawn.has(id) ? href(`/structures/${id}.svg`) : null);
 
 type AnyValue = {
@@ -149,12 +156,14 @@ export async function compareData(): Promise<CompareData> {
   const usedKeys = new Set<string>();
 
   const numeric = GROUPS.flatMap((g) =>
-    ((NUMERIC as Record<string, NumericProp[]>)[g.id] ?? []).map((p) => ({ ...p, group: g.id }))
+    ((NUMERIC as Record<string, NumericProp[]>)[g.id] ?? []).map((p) => ({ ...p, group: g.id })),
   );
   const rated = GROUPS.flatMap((g) =>
-    ((RATED as Record<string, { key: string; label: string; get: (d: never) => unknown }[]>)[g.id] ?? []).map(
-      (p) => ({ ...p, group: g.id })
-    )
+    (
+      (RATED as Record<string, { key: string; label: string; get: (d: never) => unknown }[]>)[
+        g.id
+      ] ?? []
+    ).map((p) => ({ ...p, group: g.id })),
   );
 
   const polymers: CmpPolymer[] = entries.map(({ narrative, data }) => {
@@ -167,7 +176,8 @@ export async function compareData(): Promise<CompareData> {
     for (const p of rated) props[p.key] = pack((p.get as (d: typeof data) => AnyValue)(data));
     const gas: Record<string, CmpValue> = {};
     for (const g of data.chemical_resistance.gas_permeability) gas[g.key] = pack(g as AnyValue);
-    for (const v of [...Object.values(props), ...Object.values(gas)]) if (v.src) usedKeys.add(v.src);
+    for (const v of [...Object.values(props), ...Object.values(gas)])
+      if (v.src) usedKeys.add(v.src);
     const names = [
       title,
       ...data.abbreviation,
@@ -209,7 +219,9 @@ export async function compareData(): Promise<CompareData> {
   const props: CmpPropMeta[] = [
     ...numeric.map((p) => {
       const vals = polymers.map((x) => x.props[p.key]).filter(has);
-      const nums = vals.flatMap((v) => [v.v, v.lo, v.hi]).filter((x): x is number => typeof x === 'number');
+      const nums = vals
+        .flatMap((v) => [v.v, v.lo, v.hi])
+        .filter((x): x is number => typeof x === 'number');
       const units = new Set(vals.map((v) => v.u).filter(Boolean));
       const meta: CmpPropMeta = {
         key: p.key,
@@ -228,17 +240,15 @@ export async function compareData(): Promise<CompareData> {
       }
       return meta;
     }),
-    ...rated.map(
-      (p): CmpPropMeta => ({
-        key: p.key,
-        label: p.label,
-        group: p.group,
-        kind: 'rated',
-        unit: null,
-        chartable: false,
-        count: polymers.filter((x) => has(x.props[p.key])).length,
-      })
-    ),
+    ...rated.map((p): CmpPropMeta => ({
+      key: p.key,
+      label: p.label,
+      group: p.group,
+      kind: 'rated',
+      unit: null,
+      chartable: false,
+      count: polymers.filter((x) => has(x.props[p.key])).length,
+    })),
   ];
 
   const bibOut: CompareData['bib'] = {};

@@ -86,10 +86,63 @@ export function loadLocalEngine(): Promise<RDKitModule> {
 // atomic numbers plus implicit hydrogens, printed in Hill order.
 
 const ELEMENTS = [
-  '*', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S',
-  'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Ge',
-  'As', 'Se', 'Br', 'Kr', 'Rb', 'Sr', 'Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd',
-  'In', 'Sn', 'Sb', 'Te', 'I', 'Xe', 'Cs', 'Ba',
+  '*',
+  'H',
+  'He',
+  'Li',
+  'Be',
+  'B',
+  'C',
+  'N',
+  'O',
+  'F',
+  'Ne',
+  'Na',
+  'Mg',
+  'Al',
+  'Si',
+  'P',
+  'S',
+  'Cl',
+  'Ar',
+  'K',
+  'Ca',
+  'Sc',
+  'Ti',
+  'V',
+  'Cr',
+  'Mn',
+  'Fe',
+  'Co',
+  'Ni',
+  'Cu',
+  'Zn',
+  'Ga',
+  'Ge',
+  'As',
+  'Se',
+  'Br',
+  'Kr',
+  'Rb',
+  'Sr',
+  'Y',
+  'Zr',
+  'Nb',
+  'Mo',
+  'Tc',
+  'Ru',
+  'Rh',
+  'Pd',
+  'Ag',
+  'Cd',
+  'In',
+  'Sn',
+  'Sb',
+  'Te',
+  'I',
+  'Xe',
+  'Cs',
+  'Ba',
 ];
 
 interface CommonChemAtom {
@@ -129,7 +182,8 @@ function formulaAndCharge(molJson: string): { formula: string; charge: number; d
   let formula = order.map((s) => `${s}${counts.get(s)! > 1 ? counts.get(s) : ''}`).join('');
   // The service prints a repeat unit's open valences the same way, e.g. C8H8*2.
   if (dummies) formula += dummies > 1 ? `*${dummies}` : '*';
-  if (charge) formula += charge > 0 ? `+${charge > 1 ? charge : ''}` : `-${charge < -1 ? -charge : ''}`;
+  if (charge)
+    formula += charge > 0 ? `+${charge > 1 ? charge : ''}` : `-${charge < -1 ? -charge : ''}`;
 
   return { formula, charge, dummies };
 }
@@ -166,7 +220,7 @@ const round = (value: number, places: number) => Number(value.toFixed(places));
 export async function describeLocally(
   smiles: string,
   width: number,
-  height: number
+  height: number,
 ): Promise<ApiResult<MoleculeResult>> {
   let rdkit: RDKitModule;
   try {
@@ -180,7 +234,10 @@ export async function describeLocally(
 
   const mol = rdkit.get_mol(smiles);
   if (!mol) {
-    return { ok: false, error: { code: 'bad_smiles', message: `RDKit could not parse '${smiles}'.` } };
+    return {
+      ok: false,
+      error: { code: 'bad_smiles', message: `RDKit could not parse '${smiles}'.` },
+    };
   }
 
   try {

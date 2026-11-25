@@ -19,21 +19,19 @@ const citeTitle = prop.source
 <div class={`prop prop--${prop.status}`}>
   <dt class="prop-label">{prop.label}</dt>
   <dd class="prop-data">
-    {
-      prop.value !== null ? (
-        <span
-          class="prop-value"
-          data-si-unit={prop.si?.unit}
-          data-si-v={prop.si && prop.si.value !== null ? prop.si.value : undefined}
-          data-si-min={prop.si && prop.si.min !== null ? prop.si.min : undefined}
-          data-si-max={prop.si && prop.si.max !== null ? prop.si.max : undefined}
-        >
-          {prop.value}
-        </span>
-      ) : (
-        <span class={`prop-empty prop-empty--${prop.status}`}>{prop.statusText}</span>
-      )
-    }
+    {prop.value !== null ? (
+      <span
+        class="prop-value"
+        data-si-unit={prop.si?.unit}
+        data-si-v={prop.si && prop.si.value !== null ? prop.si.value : undefined}
+        data-si-min={prop.si && prop.si.min !== null ? prop.si.min : undefined}
+        data-si-max={prop.si && prop.si.max !== null ? prop.si.max : undefined}
+      >
+        {prop.value}
+      </span>
+    ) : (
+      <span class={`prop-empty prop-empty--${prop.status}`}>{prop.statusText}</span>
+    )}
     {prop.estimated && <span class="prop-flag">estimate</span>}
     {citeN !== undefined && (
       <a class="cite" href={`#ref-${citeN}`} title={citeTitle} aria-label={`Reference ${citeN}`}>

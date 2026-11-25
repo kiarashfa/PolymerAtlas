@@ -41,57 +41,51 @@ const views = [
   <div class="tool-body tool-body--wide" data-compare>
     <section class="tool-card cmp-pick" aria-label="Polymers to compare">
       <div class="cmp-slots" data-slots>
-        {
-          [0, 1, 2].map((i) => (
-            <div class={`cmp-slot cmp-s${i + 1}`} data-slot={i}>
-              <label class="tool-label u-caps" for={`cmp-in-${i}`}>
-                {['First', 'Second', 'Third'][i]} polymer
-              </label>
-              <div class="cmp-slot-body" data-slot-body>
-                <input
-                  class="tool-input cmp-input"
-                  id={`cmp-in-${i}`}
-                  type="text"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="Add a polymer…"
-                  disabled
-                />
-              </div>
+        {[0, 1, 2].map((i) => (
+          <div class={`cmp-slot cmp-s${i + 1}`} data-slot={i}>
+            <label class="tool-label u-caps" for={`cmp-in-${i}`}>
+              {['First', 'Second', 'Third'][i]} polymer
+            </label>
+            <div class="cmp-slot-body" data-slot-body>
+              <input
+                class="tool-input cmp-input"
+                id={`cmp-in-${i}`}
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Add a polymer…"
+                disabled
+              />
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
       <div class="tool-examples">
         <span class="tool-examples-label u-caps">Try</span>
-        {
-          examples.map((e) => (
-            <button class="tool-chip" type="button" data-example={e.ids.join(',')}>
-              {e.label}
-            </button>
-          ))
-        }
+        {examples.map((e) => (
+          <button class="tool-chip" type="button" data-example={e.ids.join(',')}>
+            {e.label}
+          </button>
+        ))}
       </div>
     </section>
 
     <section class="tool-card cmp-view" data-view-card>
       <div class="model-tabs" role="tablist" aria-label="View">
-        {
-          views.map((v, i) => (
-            <button
-              class:list={['model-tab', { 'is-active': i === 0 }]}
-              type="button"
-              role="tab"
-              aria-selected={i === 0 ? 'true' : 'false'}
-              data-view={v.id}
-            >
-              <span class="model-tab-symbol" aria-hidden="true">
-                {v.symbol}
-              </span>
-              <span class="model-tab-name">{v.name}</span>
-            </button>
-          ))
-        }
+        {views.map((v, i) => (
+          <button
+            class:list={['model-tab', { 'is-active': i === 0 }]}
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-view={v.id}
+          >
+            <span class="model-tab-symbol" aria-hidden="true">
+              {v.symbol}
+            </span>
+            <span class="model-tab-name">{v.name}</span>
+          </button>
+        ))}
       </div>
       <div class="cmp-stage" data-stage>
         <p class="cmp-empty">Choose a polymer above to begin, or try one of the sets.</p>
@@ -104,14 +98,14 @@ const views = [
       <p>
         Every number here is the value its entry page carries, with the same source and the same
         status: an estimate is flagged, a value nobody has found yet says so, and a property that
-        does not exist for a material says that instead. Nothing is predicted and nothing is
-        filled in to make a chart look complete, so a gap in a chart is a gap in the data.
+        does not exist for a material says that instead. Nothing is predicted and nothing is filled
+        in to make a chart look complete, so a gap in a chart is a gap in the data.
       </p>
       <p>
-        The charts place each polymer against the whole Atlas: every axis runs from the lowest
-        value any entry records to the highest, and properties that span several orders of
-        magnitude are drawn on a logarithmic scale. Where a source gives a range rather than a
-        single figure, the range is drawn as well.
+        The charts place each polymer against the whole Atlas: every axis runs from the lowest value
+        any entry records to the highest, and properties that span several orders of magnitude are
+        drawn on a logarithmic scale. Where a source gives a range rather than a single figure, the
+        range is drawn as well.
       </p>
     </section>
   </div>

@@ -58,7 +58,9 @@ const examples = [
 >
   <div class="tool-body">
     <form class="tool-card tool-form" data-lookup-form>
-      <label class="tool-label u-caps" for="mol-query">Name, CAS number, InChIKey or SMILES</label>
+      <label class="tool-label u-caps" for="mol-query">
+        Name, CAS number, InChIKey or SMILES
+      </label>
       <div class="tool-input-row">
         <input
           class="tool-input"
@@ -69,7 +71,9 @@ const examples = [
           spellcheck="false"
           placeholder="styrene"
         />
-        <button class="tool-submit" type="submit">Look up</button>
+        <button class="tool-submit" type="submit">
+          Look up
+        </button>
       </div>
       <p class="tool-hint">
         Names go to PubChem and the NCI resolver; a SMILES string is recognised on sight and used
@@ -77,20 +81,22 @@ const examples = [
       </p>
       <div class="tool-examples">
         <span class="tool-examples-label u-caps">Try</span>
-        {
-          examples.map((e) => (
-            <button class="tool-chip" type="button" data-example={e.query}>
-              {e.label}
-            </button>
-          ))
-        }
+        {examples.map((e) => (
+          <button class="tool-chip" type="button" data-example={e.query}>
+            {e.label}
+          </button>
+        ))}
       </div>
 
       <div class="tool-engine" data-engine-control>
         <span class="tool-engine-label u-caps">Engine</span>
         <div class="tool-engine-pair">
-          <button class="menu-pair-btn" type="button" data-engine="server">Service</button>
-          <button class="menu-pair-btn" type="button" data-engine="local">In-browser</button>
+          <button class="menu-pair-btn" type="button" data-engine="server">
+            Service
+          </button>
+          <button class="menu-pair-btn" type="button" data-engine="local">
+            In-browser
+          </button>
         </div>
         <p class="tool-engine-note" data-engine-note></p>
       </div>
@@ -121,11 +127,19 @@ const examples = [
     <section class="tool-card tool-colophon">
       <h2 class="tool-card-head u-caps">About this tool</h2>
       <p>
-        Structures are drawn and measured by <a href="https://www.rdkit.org/" rel="noopener">RDKit</a
-        >. A name is resolved by <a href="https://pubchem.ncbi.nlm.nih.gov/" rel="noopener">PubChem</a
-        > first and the <a href="https://cactus.nci.nih.gov/chemical/structure" rel="noopener"
-          >NCI Chemical Identifier Resolver</a
-        > second, so whatever you type is sent to them to be looked up. There is no account and
+        Structures are drawn and measured by{' '}
+        <a href="https://www.rdkit.org/" rel="noopener">
+          RDKit
+        </a>
+        . A name is resolved by{' '}
+        <a href="https://pubchem.ncbi.nlm.nih.gov/" rel="noopener">
+          PubChem
+        </a>{' '}
+        first and the{' '}
+        <a href="https://cactus.nci.nih.gov/chemical/structure" rel="noopener">
+          NCI Chemical Identifier Resolver
+        </a>{' '}
+        second, so whatever you type is sent to them to be looked up. There is no account and
         nothing to sign in to.
       </p>
     </section>
@@ -133,8 +147,18 @@ const examples = [
 
   {/* Data, not code — inline on purpose so the client script can read the
       build-time indexes without a second request. */}
-  <script is:inline type="application/json" data-polymer-index set:html={JSON.stringify(polymerIndex)} />
-  <script is:inline type="application/json" data-monomer-index set:html={JSON.stringify(monomerIndex)} />
+  <script
+    is:inline
+    type="application/json"
+    data-polymer-index
+    set:html={JSON.stringify(polymerIndex)}
+  />
+  <script
+    is:inline
+    type="application/json"
+    data-monomer-index
+    set:html={JSON.stringify(monomerIndex)}
+  />
 </ToolPage>
 
 <script>
@@ -280,7 +304,7 @@ const examples = [
             : code === 'upstream_unavailable' || code === 'network' || code === 'timeout'
               ? `${message} The encyclopedia itself is unaffected; only this tool needs that service.`
               : message,
-          'error'
+          'error',
         );
         if (code === 'upstream_unavailable' || code === 'network' || code === 'timeout')
           offerLocalEngine(trimmed);
@@ -307,22 +331,22 @@ const examples = [
         ...(data.inchi ? [row('InChI', data.inchi, { mono: true })] : []),
         ...(data.resolved_from
           ? [row('Resolved by', data.resolved_from === 'pubchem' ? 'PubChem' : 'NCI resolver')]
-          : [])
+          : []),
       );
 
       if (isMultiFragment(data.smiles)) {
         identity.append(
           row(
             'Note',
-            'Several disconnected fragments. The values below describe all of them together.'
-          )
+            'Several disconnected fragments. The values below describe all of them together.',
+          ),
         );
       }
 
       descriptors.replaceChildren(
         ...descriptorRows(data.descriptors).map((d) =>
-          row(d.label, d.unit ? `${d.value} ${d.unit}` : d.value, { hint: d.hint })
-        )
+          row(d.label, d.unit ? `${d.value} ${d.unit}` : d.value, { hint: d.hint }),
+        ),
       );
 
       result.hidden = false;
