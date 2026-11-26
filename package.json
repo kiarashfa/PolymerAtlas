@@ -10,6 +10,7 @@
     "preview": "astro preview",
     "check": "astro check && npm run format:check",
     "brand": "node scripts/brand/brand.ts",
+    "icons": "node scripts/brand/build-icons.ts",
     "vendor:3dmol": "node -e \"require('fs').copyFileSync('node_modules/3dmol/build/3Dmol-min.js','public/vendor/3Dmol.min.js')\"",
     "vendor:rdkit": "node -e \"const fs=require('fs');fs.mkdirSync('public/vendor/rdkit',{recursive:true});for(const f of ['RDKit_minimal.js','RDKit_minimal.wasm'])fs.copyFileSync('node_modules/@rdkit/rdkit/dist/'+f,'public/vendor/rdkit/'+f);fs.copyFileSync('node_modules/@rdkit/rdkit/LICENSE','public/vendor/rdkit/RDKit.LICENSE.txt')\"",
     "format": "prettier --write .",
