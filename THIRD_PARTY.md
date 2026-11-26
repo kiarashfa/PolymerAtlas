@@ -30,7 +30,7 @@ Copies of Cormorant Garamond (Copyright 2015 The Cormorant Project Authors, gith
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Source of the historical photographs (see Media) | [Reuse of content](https://commons.wikimedia.org/wiki/Commons:Reuse_of_content_outside_Wikimedia) and the license named on each file page |
 | [PubChem](https://pubchem.ncbi.nlm.nih.gov/) | Resolving a typed chemical name to a structure in the molecule tool (the name is sent to it) | [NCBI policies](https://www.ncbi.nlm.nih.gov/home/about/policies/) |
 | [NCI Chemical Identifier Resolver](https://cactus.nci.nih.gov/chemical/structure) | Second resolver for names PubChem does not find | Terms on the service site |
-| [Google Analytics](https://www.googletagmanager.com/) (gtag.js) | Visit statistics, loaded on every page | [Google Terms of Service](https://policies.google.com/terms) |
+| [Google Analytics](https://www.googletagmanager.com/) (gtag.js) | Visit statistics, loaded only after the visitor accepts it in the cookie bar | [Google Terms of Service](https://policies.google.com/terms) |
 | [PythonAnywhere](https://www.pythonanywhere.com/) | Hosts the project's own chemistry and property-prediction web services, called from the molecule and predictor tools | [PythonAnywhere terms](https://www.pythonanywhere.com/terms/) |
 | Reference handbooks and literature | Property values and history, cited entry by entry in `references.bib` (115 entries) | Each work stays under its publisher's copyright; only citations are kept |
 

@@ -1,13 +1,14 @@
 ---
 // Site-wide chrome for PolymerAtlas ("Edition" design).
-// Owns: head metadata (incl. link-preview cards, icons, the web manifest and
-// analytics), theme + presentation-style pre-paint stamps, header (title on
+// Owns: head metadata (incl. link-preview cards, icons and the web manifest), the
+// cookie bar, theme + presentation-style pre-paint stamps, header (title on
 // the left; nav, then a hairline, then search + EditionMenu icons on the
 // right), footer, View Transitions, and the three global behaviors (section
 // collapse, citation-click, rail scrollspy).
 import { ClientRouter } from 'astro:transitions';
 import AtlasMark from '../components/ui/AtlasMark.astro';
 import EditionMenu from '../components/ui/EditionMenu.astro';
+import ConsentBar from '../components/ConsentBar.astro';
 import SearchOverlay from '../components/ui/SearchOverlay.astro';
 import MolPopover from '../components/ui/MolPopover.astro';
 import { href } from '../lib/content';
@@ -16,7 +17,6 @@ import {
   SITE_TAGLINE,
   COPYRIGHT_HOLDER,
   COPYRIGHT_YEARS,
-  GA_MEASUREMENT_ID,
   PAPER_LIGHT,
 } from '../lib/site';
 import '../styles/tokens.css';
@@ -82,19 +82,6 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
         })}
       />
     )}
-    <script
-      is:inline
-      async
-      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-    ></script>
-    <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', GA_MEASUREMENT_ID);
-    </script>
     <script is:inline>
       (() => {
         try {
@@ -167,6 +154,9 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
           <a href={href('/catalogue/')}>Catalogue</a>
           <a href={href('/tools/')}>Tools</a>
           <a href={href('/about/')}>About</a>
+          <button type="button" data-consent-open>
+            Cookie settings
+          </button>
         </nav>
         <span class="foot-copy">
           © {COPYRIGHT_YEARS} {COPYRIGHT_HOLDER}
@@ -176,6 +166,7 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
         {SITE_NAME}, {SITE_TAGLINE}.
       </p>
     </footer>
+    <ConsentBar />
   </body>
 </html>
 
