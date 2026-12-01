@@ -1,7 +1,7 @@
-# CI/CD: install deps → astro build (the committed
-# content-integrity checks run inside the build and fail it on violation) →
-# pagefind indexing (npm postbuild) → deploy to GitHub Pages.
-# No backend/server is part of the deployed site.
+# Install dependencies, astro build (the committed content-integrity checks run inside the
+# build and fail it on violation), pagefind indexing (npm postbuild), deploy to GitHub Pages.
+# No backend or server is part of the deployed site.
+
 name: Deploy to GitHub Pages
 
 on:
@@ -11,35 +11,49 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One deployment at a time. A running deploy finishes, so Pages is never left half-published.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
+
       - run: npm ci
-      # astro build + integrity checks, then `pagefind --site dist` (postbuild)
+
+      # Keep the Astro cache (optimised images, content data) between runs.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ github.sha }}
+          restore-keys: astro-${{ runner.os }}-
+
+      # astro build and the content integrity checks, then `pagefind --site dist` (the npm postbuild hook).
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          include-hidden-files: true
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
