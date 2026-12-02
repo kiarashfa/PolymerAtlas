@@ -22,11 +22,24 @@ interface Props {
   plate?: boolean;
   /** A short line of small capitals under the lede (plate only). */
   colophon?: string;
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean;
+  /** The <title> when it should differ from the heading (the 404 page). */
+  documentTitle?: string;
 }
-const { title, description, eyebrow, lede, plate = false, colophon } = Astro.props;
+const {
+  title,
+  description,
+  eyebrow,
+  lede,
+  plate = false,
+  colophon,
+  noindex = false,
+  documentTitle,
+} = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={documentTitle ?? title} description={description} noindex={noindex}>
   <main class="tool">
     {plate ? (
       <header class="title-plate-wrap">

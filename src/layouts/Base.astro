@@ -29,8 +29,10 @@ interface Props {
   current?: 'catalogue' | 'timeline' | 'constellation' | 'families';
   /** The home page carries the bare site name as its title. */
   home?: boolean;
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean;
 }
-const { title, description, current, home = false } = Astro.props;
+const { title, description, current, home = false, noindex = false } = Astro.props;
 const pageTitle = home ? SITE_NAME : `${title} · ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Link previews need absolute URLs; the card is the same for every page.
@@ -54,7 +56,7 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
     {/* Follows the resolved theme: the menu script rewrites it from the
         page's own paper whenever the theme or presentation style changes. */}
     <meta name="theme-color" content={PAPER_LIGHT} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content={home ? 'website' : 'article'} />
     <meta property="og:url" content={canonical} />
