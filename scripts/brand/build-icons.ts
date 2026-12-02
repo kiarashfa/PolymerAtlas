@@ -35,6 +35,7 @@ interface Target {
 const targets: Target[] = [
   { file: 'public/icon-512.png', size: 512, inset: 0.06 },
   { file: 'public/icon-192.png', size: 192, inset: 0.06 },
+  { file: 'public/icon-maskable-512.png', size: 512, inset: 0.22 },
   { file: 'public/apple-touch-icon.png', size: 180, inset: 0.1 },
 ];
 
@@ -65,7 +66,10 @@ try {
     });
     const p = await context.newPage();
     await p.setContent(page(t), { waitUntil: 'load' });
-    const png = await p.screenshot({ type: 'png', clip: { x: 0, y: 0, width: t.size, height: t.size } });
+    const png = await p.screenshot({
+      type: 'png',
+      clip: { x: 0, y: 0, width: t.size, height: t.size },
+    });
     writeFileSync(at(t.file), png);
     console.log(`icons: wrote ${t.file} (${t.size} x ${t.size})`);
     await context.close();

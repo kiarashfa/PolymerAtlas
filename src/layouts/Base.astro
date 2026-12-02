@@ -47,8 +47,8 @@ const socialImage = new URL(href('/og-image.jpg'), Astro.site);
     {/* One SVG mark, carrying both palettes and switching itself on
         prefers-color-scheme, so the tab reads on light and dark chrome alike;
         the .ico and PNGs are its rasters for places that cannot read SVG. */}
+    <link rel="icon" href={href('/favicon.ico')} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
-    <link rel="icon" href={href('/favicon.ico')} sizes="48x48" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
     <link rel="manifest" href={href('/site.webmanifest')} />
     {/* Follows the resolved theme: the menu script rewrites it from the
