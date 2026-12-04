@@ -180,7 +180,7 @@ const markSize = 96;
       <a
         class={`dial-era era-c-${e.i}`}
         href={href(`/timeline/#era-${e.i}`)}
-        aria-label={`${e.name}, on the timeline`}
+        aria-label={`${ERA_NUMERALS[e.i]} ${e.name}, on the timeline`}
       >
         <path class="dial-era-arc" d={e.arc} />
         <text

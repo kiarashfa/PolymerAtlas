@@ -12,7 +12,6 @@ progress.json
 # Authoring-only tooling (the social-image generator in scripts/brand stays tracked)
 /scripts/*
 !/scripts/brand/
-/tests/
 /handbooks/
 /API/
 /design/
@@ -29,3 +28,5 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+tests/e2e/.results/
+tests/e2e/.report/

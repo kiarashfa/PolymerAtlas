@@ -36,10 +36,10 @@
   --paper-deep: light-dark(#efe7d3, #14100b);
   --ink: light-dark(#241f18, #eae2d0);
   --ink-soft: light-dark(#564e40, #c0b5a0);
-  --ink-muted: light-dark(#847a67, #938872);
+  --ink-muted: light-dark(#756d5c, #938872);
   --rule: light-dark(#ddd2ba, #3b342a);
   --rule-strong: light-dark(#b4a887, #5c5340);
-  --foil: light-dark(#96793a, #c9a85c);
+  --foil: light-dark(#836932, #c9a85c);
   --wash: light-dark(rgba(150, 121, 58, 0.07), rgba(201, 168, 92, 0.08));
   --shadow: light-dark(rgba(84, 66, 28, 0.1), rgba(0, 0, 0, 0.45));
 
