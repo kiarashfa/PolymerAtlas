@@ -30,6 +30,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run check
+
       # Keep the Astro cache (optimised images, content data) between runs.
       - uses: actions/cache@v6
         with:

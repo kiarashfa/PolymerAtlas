@@ -2,7 +2,7 @@
  * App icon generator: writes the raster icons that browsers, home screens and the web manifest
  * read from `public/`.
  *
- *   npm run icons        (or: node scripts/brand/build-icons.ts)
+ *   npm run brand:icons (or: node scripts/brand/build-icons.ts)
  *
  * The mark is not copied here. Its geometry is read from `src/components/ui/AtlasMark.astro` at
  * run time, so the icons follow the mark whenever it changes. Only the colours are set in this
