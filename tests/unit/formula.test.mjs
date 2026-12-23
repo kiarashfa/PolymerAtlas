@@ -1,5 +1,5 @@
 // Checks src/lib/formula.ts. Run with: npm test
-import { formulaHtml, atomCounts, sameAtoms } from '../src/lib/formula.ts';
+import { formulaHtml, atomCounts, sameAtoms } from '../../src/lib/formula.ts';
 
 let pass = 0;
 const fails = [];

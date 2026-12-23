@@ -1,6 +1,6 @@
 // Which side of the name/SMILES line does a given string fall on? The tool
 // pages accept both in one field, and a wrong guess is a wrong answer.
-import { looksLikeSmiles } from '../src/lib/chem-api.ts';
+import { looksLikeSmiles } from '../../src/lib/chem-api.ts';
 
 const names = [
   'styrene',
