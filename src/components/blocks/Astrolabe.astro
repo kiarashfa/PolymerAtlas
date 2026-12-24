@@ -9,7 +9,6 @@
 // Drawn at build time in one 800-unit square. Each mark is a real link with a
 // wedge-shaped hit area, so the thin strokes stay easy to reach; the era arcs
 // and numerals link to that era on the timeline.
-import AtlasMark from '../ui/AtlasMark.astro';
 import { catalogueIndex } from '../../lib/derived';
 import { eras, eraShortName, href } from '../../lib/content';
 import { openingPages, pageForDay } from '../../lib/featured';
@@ -247,7 +246,7 @@ const markSize = 96;
     </g>
 
     <g transform={`translate(${C - markSize / 2} ${C - markSize / 2})`} aria-hidden="true">
-      <AtlasMark size={markSize} />
+      <image href={href('/favicon.svg')} width={markSize} height={markSize} />
     </g>
     <circle cx={C} cy={C} r="5" class="dial-pivot" aria-hidden="true"></circle>
   </svg>
